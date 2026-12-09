@@ -21,6 +21,8 @@ export const factoryArchitecture = {
     { name: "PLC-1", note: "slave 82 (0x52)" }, // line 45, line 48
   ],
   links: ["TCP", "Modbus RTU"], // line 45
+  /** Status shown on the target node: "PLC in halt state", line 73. */
+  targetStatus: "Halt",
   ariaLabel:
     "Laptop-1 sends Modbus over TCP to Laptop-2, a gateway that adds CRC and forwards Modbus RTU over serial to PLC-1, slave 82.",
   notes: [

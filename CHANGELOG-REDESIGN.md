@@ -120,3 +120,19 @@ Decision: Prototype A (operator console) for home and index pages; C's single co
 - Operator note side block: Protocols and Tools (both from skills.ts) plus Practice; the redundant Focus line is gone.
 - LINUX-EVIDENCE.md: keyword evidence for a future Linux group, from the Write-Ups clone. For review; not live.
 - TEMPORARY: three palette candidates in globals.css, previewed with `?palette=a|b|c` (switch in the theme script). Remove the losers once one is picked.
+
+## Phase 2, part 5: colour round 2 (2026-12-09)
+
+- Removed palette candidates A/B/C and the `?palette` switch.
+- New tokens. A neutral grey base; colour is used only for meaning:
+  - OT = teal (LadderLogic primary button, AlertStack Zeek box, Grafana risk pie)
+  - IT = violet (AlertStack Kali client, Grafana bars)
+  - learning = gold (Conpot/Grafana, LadderLogic feedback banner)
+  - alarm = coral (AlertStack Suricata box)
+  - neutral links = steel blue (Grafana stat panel)
+- Light (white panels on a cool grey page) and mid-tone graphite dark (page #2d3136, panels #363b41). All text >= 4.5:1 on page, panel, well and its tint.
+- `.domain-ot` / `.domain-it` scope `--link` to the domain hue. Used on project tags and rows, write-up rows and the write-up sheet, skill groups, and the ICS/OT filter toggle.
+- Status markers: done = filled dot in the group hue; learning = hollow gold ring plus "(learning)". There's a key under "What I work with".
+- Process view: PLC-1 is drawn in the alarm colour with "Status: Halt" (Factory write-up, line 73). The serial link is a double rule instead of dashed.
+- Removed uppercase tracked micro-labels (headings are now sentence case), dashed outlines (dev markers are now a solid gold edge) and amber.
+- `FIXTURE_PUBLISHED=1` (dev only) renders every post as published, for review screenshots. It's ignored in production.

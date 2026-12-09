@@ -26,13 +26,13 @@ export default function ProjectsPage() {
             const items = visibleProjects().filter((p) => p.area === key);
             if (items.length === 0) return null;
             return (
-              <section key={key} aria-labelledby={`area-${key}`}>
+              <section key={key} aria-labelledby={`area-${key}`} className={key === "OT" ? "domain-ot" : "domain-it"}>
                 <h2 id={`area-${key}`} className="area-head">
                   {title}
                 </h2>
                 <ul className="rows">
                   {items.map((p) => (
-                    <li key={p.name} className="project-row">
+                    <li key={p.name} className={`project-row ${p.area === "OT" ? "domain-ot" : "domain-it"}`}>
                       <p className="row-title">
                         {p.draft && (
                           <>
@@ -47,7 +47,9 @@ export default function ProjectsPage() {
                           p.name
                         )}
                       </p>
-                      {p.stack.length > 0 && <p className="row-meta">{p.stack.join(" · ")}</p>}
+                      <p className="row-meta">
+                        <span className="domain-chip">{p.area}</span> {p.stack.join(" · ")}
+                      </p>
                       <p className="row-desc">{p.description ?? <Todo>one-line description</Todo>}</p>
                       {p.repo ? (
                         <p className="row-meta">github.com/{p.repo}</p>

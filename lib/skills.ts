@@ -1,4 +1,4 @@
-import { GROUPS, skills, type Skill, type SkillGroup } from "@/content/skills";
+import { GROUPS, GROUP_DOMAIN, skills, type Skill, type SkillGroup } from "@/content/skills";
 
 /** "DNP3 (learning)" for learning entries, the plain name otherwise. */
 export function skillLabel(s: Skill): string {
@@ -6,8 +6,12 @@ export function skillLabel(s: Skill): string {
 }
 
 /** Groups that have at least one entry, in GROUPS order. Empty groups are omitted. */
-export function skillGroups(): { group: SkillGroup; items: Skill[] }[] {
-  return GROUPS.map((group) => ({ group, items: skills.filter((s) => s.group === group) })).filter(
+export function skillGroups(): { group: SkillGroup; domain: "ot" | "it"; items: Skill[] }[] {
+  return GROUPS.map((group) => ({
+    group,
+    domain: GROUP_DOMAIN[group],
+    items: skills.filter((s) => s.group === group),
+  })).filter(
     (g) => g.items.length > 0,
   );
 }

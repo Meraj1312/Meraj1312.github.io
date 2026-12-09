@@ -15,6 +15,14 @@
 export const GROUPS = ["OT protocols", "AD & Windows", "Linux", "Detection"] as const;
 export type SkillGroup = (typeof GROUPS)[number];
 
+/** Which colour family a group belongs to (OT teal / IT violet). */
+export const GROUP_DOMAIN: Record<SkillGroup, "ot" | "it"> = {
+  "OT protocols": "ot",
+  "AD & Windows": "it",
+  Linux: "it",
+  Detection: "ot",
+};
+
 export interface Skill {
   group: SkillGroup;
   name: string;

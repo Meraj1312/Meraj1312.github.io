@@ -1,11 +1,11 @@
 import Link from "next/link";
-import { SECTIONS, isIcs, type WriteupMeta } from "@/lib/content";
+import { SECTIONS, domainOf, type WriteupMeta } from "@/lib/content";
 
 export function WriteupList({ items, showSection = true }: { items: WriteupMeta[]; showSection?: boolean }) {
   return (
     <ul className="rows writeup-rows">
       {items.map((w) => (
-        <li key={w.href}>
+        <li key={w.href} className={`domain-${domainOf(w)}`}>
           <p>
             <Link href={w.href} className="row-title">
               {w.title}
@@ -18,12 +18,12 @@ export function WriteupList({ items, showSection = true }: { items: WriteupMeta[
             )}
           </p>
           <p className="row-meta">
+            <span className="domain-chip">{domainOf(w).toUpperCase()}</span>{" "}
             {[
               w.platform,
               showSection ? SECTIONS[w.section].singular : undefined,
               w.os,
               w.difficulty,
-              isIcs(w) ? "ICS/OT" : undefined,
             ]
               .filter(Boolean)
               .join(" · ")}

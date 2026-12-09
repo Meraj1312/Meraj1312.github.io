@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import matter from "gray-matter";
-import { DEV } from "./env";
+import { DEV, FIXTURE_PUBLISHED } from "./env";
 
 /*
  * Write-ups live in content/writeups/<section-dir>/<slug>/index.md.
@@ -71,6 +71,10 @@ export function normaliseTag(tag: string): string {
 
 /** Tags that mark a post as ICS/OT. */
 const ICS_TAGS = new Set(["ics", "ot", "scada", "ot-security"]);
+export function domainOf(meta: Pick<WriteupMeta, "tags">): "ot" | "it" {
+  return isIcs(meta) ? "ot" : "it";
+}
+
 export function isIcs(meta: Pick<WriteupMeta, "tags">): boolean {
   return meta.tags.some((t) => ICS_TAGS.has(t));
 }
@@ -107,7 +111,7 @@ function readOne(sectionDir: string, slug: string): Writeup | null {
     date: str(data.date),
     summary: str(data.summary),
     tags: Array.isArray(data.tags) ? data.tags.map((t) => normaliseTag(String(t))) : [],
-    published: data.published === true,
+    published: data.published === true || FIXTURE_PUBLISHED,
     readingMinutes: Math.max(1, Math.round(words / 220)),
     body: content,
   };

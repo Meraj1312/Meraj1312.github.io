@@ -8,8 +8,7 @@ import {
   getAdjacent,
   getWriteup,
   getWriteups,
-  type WriteupMeta,
-} from "@/lib/content";
+  type WriteupMeta, domainOf } from "@/lib/content";
 import { renderWriteup } from "@/components/writeup/prose";
 import { Toc } from "@/components/writeup/toc";
 
@@ -76,7 +75,7 @@ export default async function WriteupPage({ params }: Props) {
         </ol>
       </nav>
 
-      <article className="sheet" style={{ marginTop: "1.25rem" }}>
+      <article className={`sheet domain-${domainOf(w)}`} style={{ marginTop: "1.25rem" }}>
         <header className="writeup-header">
           <h1>
             {w.title}{" "}

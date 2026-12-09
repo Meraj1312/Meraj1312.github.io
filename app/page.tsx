@@ -3,14 +3,16 @@ import Link from "next/link";
 
 import { Panel, SourceLink } from "@/components/site/panel";
 import { ContactBlock } from "@/components/site/contact-block";
+import { SkillList } from "@/components/site/skill-list";
 import { Todo } from "@/components/site/todo";
 import { factoryArchitecture, factoryCoils, sneakPeekFrame, type ArtifactSource } from "@/content/artifacts";
 import { profile } from "@/content/profile";
 import { featuredProjects } from "@/lib/projects";
-import { listJoin, otProtocols, otTools, protocolsLine, skillGroups, skillLabel } from "@/lib/skills";
+import { listJoin, otProtocols, otTools, skillGroups, skillLabel } from "@/lib/skills";
 import { DEV } from "@/lib/env";
 import {
   SECTIONS,
+  domainOf,
   getPublishedWriteups,
   getUnpublishedWriteups,
   isPublished,
@@ -74,7 +76,9 @@ export default function HomePage() {
           {!arch.show && (
             <dl className="glance" aria-label="At a glance">
               <dt>Protocols</dt>
-              <dd>{protocolsLine()}</dd>
+              <dd className="domain-ot">
+                <SkillList items={otProtocols({ includeLearning: true })} />
+              </dd>
               <dt>Tools</dt>
               <dd>{otTools().map(skillLabel).join(" · ")}</dd>
               <dt>Practice</dt>
@@ -93,12 +97,19 @@ export default function HomePage() {
             id="process"
             title="Process view"
             weight="primary"
-            aside={`from: ${factoryArchitecture.source.title}`}
+            aside={`From ${factoryArchitecture.source.title}`}
             devOnlyReason={arch.reason}
+            className="domain-ot"
           >
             <div className="flow" role="img" aria-label={factoryArchitecture.ariaLabel}>
               {factoryArchitecture.nodes.map((n, i) => (
-                <FlowStep key={n.name} node={n} link={factoryArchitecture.links[i]} last={i === factoryArchitecture.nodes.length - 1} />
+                <FlowStep
+                  key={n.name}
+                  node={n}
+                  link={factoryArchitecture.links[i]}
+                  last={i === factoryArchitecture.nodes.length - 1}
+                  status={factoryArchitecture.targetStatus}
+                />
               ))}
             </div>
             <p className="flow-notes">
@@ -116,10 +127,10 @@ export default function HomePage() {
         )}
       </div>
 
-      <Panel id="units" title="Projects" aside={<Link href="/projects">all projects</Link>}>
+      <Panel id="units" title="Projects" aside={<Link href="/projects">All projects</Link>}>
         <ul className="units">
           {featured.map((p) => (
-            <li key={p.name}>
+            <li key={p.name} className={p.area === "OT" ? "domain-ot" : "domain-it"}>
               <p className="row-title">
                 {p.draft && (
                   <>
@@ -134,7 +145,9 @@ export default function HomePage() {
                   p.name
                 )}
               </p>
-              <p className="row-meta">{[p.area, ...p.stack].join(" · ")}</p>
+              <p className="row-meta">
+                <span className="domain-chip">{p.area}</span> {p.stack.join(" · ")}
+              </p>
               <p className="row-desc">{p.description ?? <Todo>one-line description</Todo>}</p>
             </li>
           ))}
@@ -146,17 +159,18 @@ export default function HomePage() {
           <Panel
             id="journal"
             title="Write-ups"
-            aside={<Link href="/writeups">all write-ups</Link>}
+            aside={<Link href="/writeups">All write-ups</Link>}
             devOnlyReason={journal.some((j) => j.devOnly) ? "items marked unpublished are hidden in production" : undefined}
           >
             <ul className="rows">
               {journal.map(({ w, devOnly }) => (
-                <li key={w.href}>
+                <li key={w.href} className={`domain-${domainOf(w)}`}>
                   <Link href={w.href} className="row-title">
                     {w.title}
                   </Link>
                   {devOnly && <> <span className="draft-flag">unpublished</span></>}
                   <p className="row-meta">
+                    <span className="domain-chip">{domainOf(w).toUpperCase()}</span>{" "}
                     {[w.platform, SECTIONS[w.section].singular, w.os, w.difficulty]
                       .filter(Boolean)
                       .join(" · ")}
@@ -171,19 +185,30 @@ export default function HomePage() {
         <Panel id="capabilities" title="What I work with">
           <dl className="cap">
             {groups.map((g) => (
-              <div key={g.group}>
+              <div key={g.group} className={`domain-${g.domain}`}>
                 <dt>{g.group}</dt>
-                <dd>{g.items.map(skillLabel).join(", ")}</dd>
+                <dd>
+                  <SkillList items={g.items} />
+                </dd>
               </div>
             ))}
           </dl>
+          {groups.some((g) => g.items.some((i) => i.status === "learning")) && (
+            <div className="status-key">
+              Key:
+              <ul className="skill-list" aria-hidden="true">
+                <li>done</li>
+                <li className="learning">learning</li>
+              </ul>
+            </div>
+          )}
         </Panel>
       </div>
 
       {(coils.show || frame.show) && (
         <div className="console-row">
           {coils.show && (
-            <Panel id="points" title="Point list" aside="PLC-1 coils" devOnlyReason={coils.reason}>
+            <Panel id="points" title="Point list" aside="PLC-1 coils" devOnlyReason={coils.reason} className="domain-ot">
               <table className="data">
                 <thead>
                   <tr>
@@ -209,7 +234,7 @@ export default function HomePage() {
           )}
 
           {frame.show && (
-            <Panel id="frame" title={sneakPeekFrame.title} aside={sneakPeekFrame.aside} devOnlyReason={frame.reason}>
+            <Panel id="frame" title={sneakPeekFrame.title} aside={sneakPeekFrame.aside} devOnlyReason={frame.reason} className="domain-ot">
               <div className="frame" role="img" aria-label={sneakPeekFrame.ariaLabel}>
                 {sneakPeekFrame.fields.map((f) => (
                   <div key={f.name} className={f.bytes === 0 ? "open" : undefined}>
@@ -256,16 +281,19 @@ function FlowStep({
   node,
   link,
   last,
+  status,
 }: {
   node: { name: string; note: string };
   link?: string;
   last: boolean;
+  status: string;
 }) {
   return (
     <>
-      <div className={last ? "flow-node target" : "flow-node"}>
+      <div className={last ? "flow-node target alarm" : "flow-node"}>
         <b>{node.name}</b>
         <span>{node.note}</span>
+        {last && <span className="status">Status: {status}</span>}
       </div>
       {!last && link && <div className={link === "TCP" ? "flow-link" : "flow-link serial"}>{link}</div>}
     </>
