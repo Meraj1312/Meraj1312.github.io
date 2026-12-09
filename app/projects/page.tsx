@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+
+import { Panel } from "@/components/site/panel";
+import { Todo } from "@/components/site/todo";
+import { projects, type Project, type ProjectArea } from "@/content/projects";
+import { DEV } from "@/lib/env";
+
+export const metadata: Metadata = {
+  title: "Projects",
+  description: "OT/ICS monitoring and training tools, and IT security labs.",
+  alternates: { canonical: "/projects" },
+};
+
+const AREAS: { key: ProjectArea; title: string }[] = [
+  { key: "OT", title: "OT / ICS" },
+  { key: "IT", title: "IT security" },
+];
+
+// A project with no description yet is hidden in production, not shown as an empty row.
+const visible = (p: Project) => Boolean(p.description) || DEV;
+
+export default function ProjectsPage() {
+  return (
+    <div className="container console">
+      <Panel id="projects" title="Projects" weight="primary" level={1}>
+        <div className="project-areas">
+          {AREAS.map(({ key, title }) => {
+            const items = projects.filter((p) => p.area === key && visible(p));
+            if (items.length === 0) return null;
+            return (
+              <section key={key} aria-labelledby={`area-${key}`}>
+                <h2 id={`area-${key}`} className="area-head">
+                  {title}
+                </h2>
+                <ul className="rows">
+                  {items.map((p) => (
+                    <li key={p.name} className="project-row">
+                      <p className="row-title">
+                        {p.repo ? (
+                          <a href={`https://github.com/${p.repo}`} rel="noopener noreferrer">
+                            {p.name}
+                          </a>
+                        ) : (
+                          p.name
+                        )}
+                      </p>
+                      {p.stack.length > 0 && <p className="row-meta">{p.stack.join(" · ")}</p>}
+                      <p className="row-desc">{p.description ?? <Todo>one-line description</Todo>}</p>
+                      {p.repo ? (
+                        <p className="row-meta">github.com/{p.repo}</p>
+                      ) : (
+                        <p className="row-meta">
+                          <Todo>repo link</Todo>
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            );
+          })}
+        </div>
+      </Panel>
+    </div>
+  );
+}
