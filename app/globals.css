@@ -901,14 +901,18 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
 .tag-count { font-size: 0.8125rem; color: var(--muted); }
 
 /* The one gradient on the site: a faint vertical fade on the Operator note
-   panel, top slightly lighter than the panel colour. Same hue, no new colours.
-   Light theme: the panel is pure white, so "lighter" is impossible; instead the
-   bottom settles 3% toward the page colour, which gives the same top-light look. */
+   panel, top lighter than the panel colour. Same hue, no new colours.
+   Tune the strength with --note-fade (7% = top is 7% of the way to white).
+   Dark: top = panel mixed toward white. Light: the panel is pure white, so the
+   top stays white and the bottom is mixed the same amount toward the text
+   colour instead (the page colour is too close to white to show), which gives
+   the same "lighter at the top" step in both themes. */
+:root { --note-fade: 7%; }
 .panel.note-panel {
-  background: linear-gradient(to bottom, var(--panel), color-mix(in srgb, var(--panel) 97%, var(--bg)));
+  background: linear-gradient(to bottom, var(--panel), color-mix(in srgb, var(--text) var(--note-fade), var(--panel)));
 }
 :root[data-theme="dark"] .panel.note-panel {
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--panel) 97%, white), var(--panel));
+  background: linear-gradient(to bottom, color-mix(in srgb, white var(--note-fade), var(--panel)), var(--panel));
 }
 
 /* "What I work with": labelled sub-groups (AD & Windows) */
