@@ -21,3 +21,4 @@ audit/
 # Local only (owner request, 2026-12-09)
 reference/
 tsconfig.tsbuildinfo
+out/
