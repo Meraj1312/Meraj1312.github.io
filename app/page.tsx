@@ -5,7 +5,7 @@ import { Panel, SourceLink } from "@/components/site/panel";
 import { ContactBlock } from "@/components/site/contact-block";
 import { SkillList } from "@/components/site/skill-list";
 import { Todo } from "@/components/site/todo";
-import { factoryArchitecture, factoryCoils, sneakPeekFrame, type ArtifactSource } from "@/content/artifacts";
+import { factoryArchitecture, type ArtifactSource } from "@/content/artifacts";
 import { profile } from "@/content/profile";
 import { featuredProjects } from "@/lib/projects";
 import { listJoin, otProtocols, otTools, skillGroups, skillLabel } from "@/lib/skills";
@@ -36,7 +36,10 @@ function gate(source: ArtifactSource): { show: boolean; reason?: string } {
 function journalEntries(): { w: WriteupMeta; devOnly: boolean }[] {
   const published = getPublishedWriteups().map((w) => ({ w, devOnly: false }));
   if (!DEV || published.length >= JOURNAL_SIZE) return published.slice(0, JOURNAL_SIZE);
-  const fill = getUnpublishedWriteups().map((w) => ({ w, devOnly: true }));
+  // Dev placeholders: OT posts first, so the panel previews what the home is for.
+  const fill = getUnpublishedWriteups()
+    .sort((a, b) => Number(domainOf(b) === "ot") - Number(domainOf(a) === "ot"))
+    .map((w) => ({ w, devOnly: true }));
   return [...published, ...fill].slice(0, JOURNAL_SIZE);
 }
 
@@ -48,8 +51,6 @@ export default function HomePage() {
   const doneProtocols = listJoin(otProtocols({ includeLearning: false }).map((s) => s.name));
   const journal = journalEntries();
   const arch = gate(factoryArchitecture.source);
-  const coils = gate(factoryCoils.source);
-  const frame = gate(sneakPeekFrame.source);
 
   return (
     <div className="container console">
@@ -75,8 +76,8 @@ export default function HomePage() {
           </div>
           {!arch.show && (
             <dl className="glance" aria-label="At a glance">
-              <dt>Protocols</dt>
-              <dd className="domain-ot">
+              <dt className="domain-ot domain-label">OT protocols</dt>
+              <dd>
                 <SkillList items={otProtocols({ includeLearning: true })} />
               </dd>
               <dt>Tools</dt>
@@ -137,7 +138,9 @@ export default function HomePage() {
                     <span className="draft-flag">draft</span>{" "}
                   </>
                 )}
-                {p.repo ? (
+                {p.page ? (
+                  <Link href={p.page}>{p.name}</Link>
+                ) : p.repo ? (
                   <a href={`https://github.com/${p.repo}`} rel="noopener noreferrer">
                     {p.name}
                   </a>
@@ -195,80 +198,15 @@ export default function HomePage() {
           </dl>
           {groups.some((g) => g.items.some((i) => i.status === "learning")) && (
             <div className="status-key">
-              Key:
-              <ul className="skill-list" aria-hidden="true">
-                <li>done</li>
-                <li className="learning">learning</li>
+              <span>Key:</span>
+              <ul className="skill-list">
+                <li className="key-done">Name = done</li>
+                <li className="learning">Name (learning) = in progress</li>
               </ul>
             </div>
           )}
         </Panel>
       </div>
-
-      {(coils.show || frame.show) && (
-        <div className="console-row">
-          {coils.show && (
-            <Panel id="points" title="Point list" aside="PLC-1 coils" devOnlyReason={coils.reason} className="domain-ot">
-              <table className="data">
-                <thead>
-                  <tr>
-                    <th className="num" scope="col">Addr</th>
-                    <th scope="col">Hex</th>
-                    <th scope="col">Coil</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {factoryCoils.rows.map((r) => (
-                    <tr key={r.addr}>
-                      <td className="num">{r.addr}</td>
-                      <td>{r.hex}</td>
-                      <td>{r.coil}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="caption">
-                PLC-1 coil addresses, from my <SourceLink source={factoryCoils.source} /> write-up.
-              </p>
-            </Panel>
-          )}
-
-          {frame.show && (
-            <Panel id="frame" title={sneakPeekFrame.title} aside={sneakPeekFrame.aside} devOnlyReason={frame.reason} className="domain-ot">
-              <div className="frame" role="img" aria-label={sneakPeekFrame.ariaLabel}>
-                {sneakPeekFrame.fields.map((f) => (
-                  <div key={f.name} className={f.bytes === 0 ? "open" : undefined}>
-                    <b>{f.value || f.name}</b>
-                    <span>
-                      {[f.value && f.name, f.bytes ? `${f.bytes} byte` : "variable"].filter(Boolean).join(", ")}
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <table className="data" style={{ marginTop: "1rem" }}>
-                <thead>
-                  <tr>
-                    <th scope="col">Code</th>
-                    <th scope="col">Sub-command</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {sneakPeekFrame.codes.map((c) => (
-                    <tr key={c.code}>
-                      <td>{c.code}</td>
-                      <td>{c.name}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-              <p className="caption">
-                Status <span className="mono">{sneakPeekFrame.status.code}</span>: {sneakPeekFrame.status.meaning}. From
-                my <SourceLink source={sneakPeekFrame.source} /> write-up.
-              </p>
-            </Panel>
-          )}
-        </div>
-      )}
 
       <Panel id="contact" title="Contact">
         <ContactBlock />

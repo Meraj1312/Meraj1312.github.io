@@ -1,5 +1,5 @@
 ---
-title: "Dogcat — Full Kill Chain Write-Up"
+title: "Dogcat"
 section: "thm"
 published: false
 platform: "TryHackMe"

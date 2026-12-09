@@ -1,5 +1,5 @@
 ---
-title: "Kenobi - TryHackMe Write-up"
+title: "Kenobi"
 section: "thm"
 published: false
 platform: "TryHackMe"

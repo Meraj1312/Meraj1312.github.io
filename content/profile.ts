@@ -20,7 +20,7 @@ export const profile = {
 
   available: true,
   lookingFor:
-    "I'm looking for entry-level OT/ICS security roles, and IT penetration testing roles where OT is part of the work.",
+    "I'm looking for a first role in OT/ICS security, or in penetration testing where OT is part of the environment.",
 
   certifications: [
     { name: "CompTIA Security+", detail: null as string | null }, // TODO: year earned

@@ -136,3 +136,17 @@ Decision: Prototype A (operator console) for home and index pages; C's single co
 - Process view: PLC-1 is drawn in the alarm colour with "Status: Halt" (Factory write-up, line 73). The serial link is a double rule instead of dashed.
 - Removed uppercase tracked micro-labels (headings are now sentence case), dashed outlines (dev markers are now a solid gold edge) and amber.
 - `FIXTURE_PUBLISHED=1` (dev only) renders every post as published, for review screenshots. It's ignored in production.
+
+## Part 6: light default, neutral links, artifacts moved, AlertStack OT page
+
+- Light is the default theme. Graphite dark is the second theme, built from the same hues.
+- Domain signals are now just the left bar and the OT/IT badge. Links use one neutral underlined colour.
+- "What I work with" has no per-skill dots. Group labels carry the domain colour. Learning items get a gold ring plus "(learning)", and the key uses the same markers.
+- Point list moved to the Factory write-up and the 0x64 frame to Sneak peek, rendered as figures above the body. The markdown is unchanged. Process view stays on home.
+- Captions and labels are at least 13px (0.8125rem).
+- Contact line rewritten. "entry-level" removed from copy.
+- New /projects/alertstack-ot page: the architecture rebuilt in HTML/CSS in the site palette, plus the Grafana screenshot.
+- Favicon, OG/Twitter images and themeColor updated to the light palette.
+- Write-up titles cleaned of "Writeup" and "HTB:" noise in frontmatter. The H1 is dropped only when it equals the title once that noise is removed.
+- Evidence lists EVIDENCE-LINUX.md and EVIDENCE-AD-WINDOWS.md are for approval only.
+- `NEXT_DIST_DIR` lets a production-preview dev server and a build run next to the dev server.

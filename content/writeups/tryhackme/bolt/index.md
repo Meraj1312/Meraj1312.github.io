@@ -1,5 +1,5 @@
 ---
-title: "Penetration Test Write-up: Bolt CMS 3.7.1 Authenticated RCE"
+title: "Bolt"
 section: "thm"
 published: false
 platform: "TryHackMe"

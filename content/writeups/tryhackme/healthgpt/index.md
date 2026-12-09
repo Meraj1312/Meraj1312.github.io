@@ -1,5 +1,5 @@
 ---
-title: "healthgpt"
+title: "HealthGPT"
 section: "thm"
 published: false
 platform: "TryHackMe"

@@ -1,5 +1,5 @@
 ---
-title: "0day — TryHackMe Room Write-Up"
+title: "0day"
 section: "thm"
 published: false
 platform: "TryHackMe"

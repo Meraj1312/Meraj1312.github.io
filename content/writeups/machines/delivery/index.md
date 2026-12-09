@@ -1,5 +1,5 @@
 ---
-title: "HTB Write-up: Delivery"
+title: "Delivery"
 section: "machine"
 published: false
 platform: "Hack The Box"

@@ -1,5 +1,5 @@
 ---
-title: "Sunday — Writeup"
+title: "Sunday"
 section: "machine"
 published: false
 platform: "Hack The Box"

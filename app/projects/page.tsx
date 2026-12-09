@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Panel } from "@/components/site/panel";
 import { Todo } from "@/components/site/todo";
@@ -39,7 +40,9 @@ export default function ProjectsPage() {
                             <span className="draft-flag">draft</span>{" "}
                           </>
                         )}
-                        {p.repo ? (
+                        {p.page ? (
+                          <Link href={p.page}>{p.name}</Link>
+                        ) : p.repo ? (
                           <a href={`https://github.com/${p.repo}`} rel="noopener noreferrer">
                             {p.name}
                           </a>

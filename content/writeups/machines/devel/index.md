@@ -1,5 +1,5 @@
 ---
-title: "HackTheBox — Devel"
+title: "Devel"
 section: "machine"
 published: false
 platform: "Hack The Box"

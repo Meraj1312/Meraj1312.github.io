@@ -20,6 +20,8 @@ const ICS = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // A second dev server (production preview) needs its own build folder.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   images: {
     unoptimized: true,
   },

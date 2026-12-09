@@ -1,5 +1,5 @@
 ---
-title: "Blackfield — Writeup"
+title: "Blackfield"
 section: "machine"
 published: false
 platform: "Hack The Box"

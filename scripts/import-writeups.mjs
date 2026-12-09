@@ -168,7 +168,11 @@ function headerFacts(body) {
   });
   return out;
 }
-const stripPrefix = (t) => t.replace(/^(HTB|Hack ?The ?Box|THM|TryHackMe)\s*[:\-–|]\s*/i, "").trim();
+const stripPrefix = (t) =>
+  t
+    .replace(/^(HackTheBox|Hack The Box|HTB|THM|TryHackMe)( Write-?up)?\s*[:—–|-]\s*/i, "")
+    .replace(/\s*[—–-]\s*(TryHackMe\b.*|Full Kill Chain Write-?Up|Write-?up)\s*$/i, "")
+    .trim();
 
 for (const post of findPosts()) {
   const raw = readFileSync(post.file, "utf8");

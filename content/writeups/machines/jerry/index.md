@@ -1,5 +1,5 @@
 ---
-title: "Jerry — Writeup"
+title: "Jerry"
 section: "machine"
 published: false
 platform: "Hack The Box"

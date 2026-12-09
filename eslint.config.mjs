@@ -5,7 +5,7 @@ const config = [
   ...nextVitals,
   ...nextTs,
   {
-    ignores: [".next/**", "out/**", "node_modules/**", "next-env.d.ts", "audit/**", "github-pages/**"],
+    ignores: [".next/**", ".next-preview/**", ".next-build/**", "out/**", "node_modules/**", "next-env.d.ts", "audit/**", "github-pages/**"],
   },
   {
     rules: {

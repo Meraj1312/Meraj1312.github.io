@@ -22,6 +22,8 @@ export interface Project {
   stack: string[];
   featured: boolean;
   draft?: boolean;
+  /** Site page for the project, if it has one. The card title links here. */
+  page?: string;
   note?: string; // internal note, not rendered
 }
 
@@ -33,6 +35,7 @@ export const projects: Project[] = [
     area: "OT",
     stack: ["Python"],
     featured: true,
+    page: "/projects/alertstack-ot",
   },
   {
     name: "LadderLogicLearningLab",

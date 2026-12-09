@@ -1,5 +1,5 @@
 ---
-title: "CyberHeroes — Write-Up"
+title: "CyberHeroes"
 section: "thm"
 published: false
 platform: "TryHackMe"

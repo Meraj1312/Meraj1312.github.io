@@ -1,5 +1,5 @@
 ---
-title: "IoT MQTT Backdoor Exploitation Write-Up"
+title: "Bugged"
 section: "thm"
 published: false
 platform: "TryHackMe"

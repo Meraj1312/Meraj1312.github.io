@@ -9,6 +9,7 @@ import {
   getWriteup,
   getWriteups,
   type WriteupMeta, domainOf } from "@/lib/content";
+import { WriteupArtifact } from "@/components/writeup/writeup-artifact";
 import { renderWriteup } from "@/components/writeup/prose";
 import { Toc } from "@/components/writeup/toc";
 
@@ -99,6 +100,8 @@ export default async function WriteupPage({ params }: Props) {
             </ul>
           )}
         </header>
+
+        <WriteupArtifact sectionDir={w.sectionDir} slug={w.slug} />
 
         <div className="writeup-layout" style={{ marginTop: "2rem" }}>
           {showToc && (

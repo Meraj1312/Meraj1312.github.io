@@ -15,4 +15,5 @@ node_modules
 .DS_Store
 .mcp.json
 audit/
-
+.next-preview/
+.next-build/

@@ -87,9 +87,9 @@
   --code-token-changed: #ecc285;
 }
 
-/* Domain scoping: inside an OT or IT context, links take that hue. */
-.domain-ot { --link: var(--ot); --tint: var(--ot-tint); }
-.domain-it { --link: var(--it); --tint: var(--it-tint); }
+/* Domain scoping: OT/IT hue for the left bar, the badge and group labels. Links stay neutral. */
+.domain-ot { --domain: var(--ot); --tint: var(--ot-tint); }
+.domain-it { --domain: var(--it); --tint: var(--it-tint); }
 
 @theme inline {
   --color-bg: var(--bg);
@@ -237,7 +237,7 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
   background: var(--learn-tint); border-radius: var(--radius); padding: 0 0.3rem;
 }
 .draft-flag {
-  font-size: 0.75rem; font-weight: 500; color: var(--learn);
+  font-size: 0.8125rem; font-weight: 500; color: var(--learn);
   background: var(--learn-tint); border-radius: var(--radius); padding: 0.05rem 0.4rem; vertical-align: 0.1em;
 }
 
@@ -272,9 +272,10 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
 
 /* Dev-only placeholder: content whose source post is unpublished. */
 .dev-only { box-shadow: inset 3px 0 0 var(--learn); }
+.quiet.dev-only { padding-left: 0.875rem; }
 .dev-only-note {
   display: block; margin-bottom: 0.5rem;
-  font-size: 0.75rem; color: var(--learn);
+  font-size: 0.8125rem; color: var(--learn);
 }
 
 .intro p { max-width: 62ch; font-size: 1.0625rem; line-height: 1.6; }
@@ -289,11 +290,11 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
 }
 .flow-node.target { border: 2px solid var(--text); }
 .flow-node b { display: block; font-family: var(--font-mono); font-weight: 500; font-size: 0.9375rem; }
-.flow-node span { display: block; font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); }
+.flow-node span { display: block; font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted); }
 .flow-link {
   flex: 0 0 auto; align-self: center; position: relative;
   min-width: 4.5rem; padding: 0 0.375rem 0.25rem; text-align: center;
-  font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted);
+  font-family: var(--font-mono); font-size: 0.8125rem; color: var(--muted);
   border-bottom: 1px solid var(--faint);
 }
 .flow-link.serial { border-bottom: 3px double var(--faint); }
@@ -322,7 +323,7 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
 .frame > div { border: 1px solid var(--faint); margin: 0 -1px -1px 0; padding: 0.375rem 0.625rem; background: var(--surface); min-width: 6rem; }
 .frame > div.open { border-right-color: transparent; flex: 1; }
 .frame b { display: block; font-weight: 500; color: var(--text); }
-.frame span { color: var(--muted); font-size: 0.75rem; }
+.frame span { color: var(--muted); font-size: 0.8125rem; }
 
 /* Lists of rows: projects, journal */
 .rows > li { padding-block: 0.625rem; border-top: 1px solid var(--rule); }
@@ -481,7 +482,7 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
 }
 .toc-n {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--faint);
   min-width: 1.75rem;
   padding-top: 0.125rem;
@@ -669,7 +670,7 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
   padding: 0.25rem 0.5rem 0.25rem 0.875rem;
   border-bottom: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 .code-label {
@@ -679,7 +680,7 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
 }
 .copy-button {
   font-family: var(--font-sans);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   color: var(--muted);
   background: transparent;
   border: 1px solid transparent;
@@ -797,38 +798,69 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
    ========================================================= */
 
 .domain-chip {
-  display: inline-block; font-size: 0.75rem; font-weight: 600; line-height: 1.5;
+  display: inline-block; font-size: 0.8125rem; font-weight: 600; line-height: 1.5;
   padding: 0 0.4rem; border-radius: var(--radius); vertical-align: 0.1em;
-  color: var(--chip-fg, var(--link)); background: var(--chip-bg, var(--tint));
+  color: var(--chip-fg, var(--domain)); background: var(--chip-bg, var(--tint));
 }
 /* Light: solid chips (white on teal 6.1:1, white on violet 7.2:1). Dark: hue on tint. */
-:root:not([data-theme="dark"]) .domain-chip { --chip-fg: #ffffff; --chip-bg: var(--link); }
+:root:not([data-theme="dark"]) .domain-chip { --chip-fg: #ffffff; --chip-bg: var(--domain); }
 /* Rows in a domain get a thin rule in its hue on the left. */
 .rows > li.domain-ot, .rows > li.domain-it, .units > li.domain-ot, .units > li.domain-it {
-  border-left: 3px solid var(--link); padding-left: 0.75rem;
+  border-left: 3px solid var(--domain); padding-left: 0.75rem;
 }
 .units > li { border-top: 0; }
 .units { gap: 1rem 1.5rem; }
 
-/* Status: done = filled dot in the group hue; learning = hollow ring in gold plus "(learning)". */
-.skill-list { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; }
-.skill-list li { display: inline-flex; align-items: center; gap: 0.4rem; }
-.skill-list li::before {
-  content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; flex: none;
-  background: var(--link);
-}
+/* Status: done = plain text; learning = hollow gold ring + "(learning)". The key uses the same markers. */
+.skill-list { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; }
+.skill-list li:not(:last-child)::after { content: ","; color: var(--muted); }
 .skill-list li.learning { color: var(--learn); }
-.skill-list li.learning::before { background: transparent; box-shadow: inset 0 0 0 2px var(--learn); }
-.status-key { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--muted); }
-.status-key .skill-list { display: inline-flex; gap: 1rem; margin-left: 0.5rem; }
+.skill-list li.learning::before {
+  content: ""; display: inline-block; width: 0.55rem; height: 0.55rem; border-radius: 50%;
+  margin-right: 0.35rem; vertical-align: 0.05em; box-shadow: inset 0 0 0 2px var(--learn);
+}
+.cap dt, .glance dt.domain-label { color: var(--domain); font-weight: 600; }
+.status-key { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--muted); display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; }
+.status-key .skill-list li::after { content: none; }
+.status-key .key-done { color: var(--text); }
 
 /* Process view: the target PLC carries its status colour. */
 .flow-node.alarm { border: 2px solid var(--alarm); background: var(--alarm-tint); }
 .flow-node .status {
-  display: inline-block; margin-top: 0.375rem; font-family: var(--font-sans); font-size: 0.75rem; font-weight: 600;
+  display: inline-block; margin-top: 0.375rem; font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 600;
   color: var(--alarm);
 }
 .flow-node .status::before { content: "■ "; }
 
 .filters .ics-toggle { color: var(--ot); background: var(--ot-tint); border-color: var(--ot); }
-.area-head { border-bottom-color: var(--link); }
+.area-head { border-bottom-color: var(--domain); }
+
+/* Summary figure at the top of a write-up (Factory, Sneak peek). */
+.writeup-figure {
+  margin-top: 2rem; max-width: var(--measure); padding: 1rem 1.125rem;
+  background: var(--surface); border: 1px solid var(--rule); border-left: 3px solid var(--domain);
+}
+.writeup-figure figcaption { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.75rem; }
+.writeup-figure .fig-title { color: var(--text); font-weight: 600; margin-right: 0.5rem; }
+
+/* Project page: AlertStack OT architecture */
+.breadcrumb-line { font-size: 0.875rem; color: var(--muted); }
+.intro-line { margin-top: 0.5rem; max-width: 62ch; font-size: 1.0625rem; }
+.intro-line.muted { color: var(--muted); font-size: 1rem; }
+.arch { display: grid; gap: 1.25rem; }
+@media (min-width: 64rem) { .arch { grid-template-columns: 1fr 1.6fr 1fr; align-items: start; } }
+.arch-stage { background: var(--surface); border: 1px solid var(--rule); padding: 1rem; }
+.arch-step { font-size: 0.8125rem; color: var(--muted); font-weight: 500; }
+.arch-stage h3 { font-size: 1rem; margin-top: 0.125rem; }
+.arch-note { font-size: 0.875rem; color: var(--muted); margin: 0.25rem 0 0.875rem; }
+.arch-flow { display: grid; }
+.arch-pair { display: grid; gap: 0.75rem; grid-template-columns: 1fr 1fr; }
+@media (max-width: 30rem) { .arch-pair { grid-template-columns: 1fr; } }
+.arch-node { background: var(--panel); border: 1px solid var(--border); padding: 0.625rem 0.75rem; }
+.arch-node.domain-ot, .arch-node.domain-it { border-left: 3px solid var(--domain); }
+.arch-name { font-weight: 600; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.arch-detail { font-size: 0.875rem; color: var(--muted); }
+.arch-tag { font-size: 0.8125rem; margin-top: 0.25rem; color: var(--text); }
+.arch-arrow { text-align: center; color: var(--faint); line-height: 1.6; }
+.arch-foot { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--muted); }
+.shot { width: 100%; height: auto; border: 1px solid var(--border); display: block; }

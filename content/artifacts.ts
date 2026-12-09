@@ -65,3 +65,59 @@ export const sneakPeekFrame = {
   ],
   status: { code: "0xE009", meaning: "Authorization Error: Invalid password" }, // line 45
 };
+
+/*
+ * AlertStack OT architecture, transcribed from the owner's diagram
+ * (reference/alertstack-ot-architecture.png). Labels are copied as written.
+ * `domain` marks the attacker side (IT) and the ICS target (OT); the rest
+ * is neutral pipeline.
+ */
+export const alertstackArchitecture = {
+  title: "AlertStack OT",
+  subtitle: "From Modbus network activity to correlated, risk-scored security events",
+  stages: [
+    {
+      n: "01",
+      name: "Traffic",
+      heading: "OT lab",
+      note: "Generate controlled protocol activity",
+      nodes: [
+        { name: "Kali Linux", detail: "Modbus TCP client", tag: "Test traffic", domain: "it" as const },
+        { name: "Conpot", detail: "Simulated ICS target · Modbus TCP service", domain: "ot" as const },
+      ],
+      footnote: "Controlled lab / no physical PLC",
+    },
+    {
+      n: "02",
+      name: "Detection",
+      heading: "Sensor + app pipeline",
+      note: "Two independent telemetry sources converge",
+      nodes: [
+        { name: "Suricata", detail: "Network IDS · EVE JSON" },
+        { name: "EVE reader", detail: "Parse + forward supported events" },
+        { name: "Zeek", detail: "Protocol analysis · Modbus logs" },
+        { name: "Zeek reader", detail: "Pair requests / responses" },
+        { name: "FastAPI", detail: "POST /ot/ingest" },
+        { name: "Normalize + validate", detail: "Common event schema · input checks" },
+        { name: "Correlate + score risk", detail: "Deduplicate · repeated writes · heuristic" },
+      ],
+    },
+    {
+      n: "03",
+      name: "Visibility",
+      heading: "Store & investigate",
+      note: "Persist events and surface trends",
+      nodes: [
+        { name: "SQLite", detail: "ot_events · raw + normalized event records" },
+        { name: "Grafana OSS", detail: "OT security dashboard", tag: "Events · sensor · write · risk" },
+      ],
+    },
+  ],
+  stack: ["Kali", "Conpot", "Suricata", "Zeek", "FastAPI", "SQLite", "Grafana"],
+  grafana: {
+    src: "/projects/alertstack-ot/grafana-dashboard.png",
+    width: 1466,
+    height: 645,
+    alt: "Grafana dashboard with four panels: Total OT Events (4), Events by Sensor (zeek and suricata, 2 each), Modbus Write Activity Over Time, and OT Risk Severity Distribution (all low).",
+  },
+};
