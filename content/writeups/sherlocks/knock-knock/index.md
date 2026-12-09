@@ -1,4 +1,7 @@
 ---
+title: "Knock Knock?"
+section: sherlock
+published: false
 type: challenge
 platform: Hack The Box
 category: "forensics"

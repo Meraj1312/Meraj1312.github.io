@@ -1,4 +1,7 @@
 ---
+title: "Breach"
+section: machine
+published: false
 type: challenge
 platform: Hack The Box
 category: "machines"

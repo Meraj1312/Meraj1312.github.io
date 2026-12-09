@@ -1,4 +1,7 @@
 ---
+title: "Slippy"
+section: challenge
+published: false
 type: challenge
 platform: Hack The Box
 category: "web"
