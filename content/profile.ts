@@ -15,7 +15,7 @@ export const profile = {
   linkedinLabel: "linkedin.com/in/mohammad-meraj-9b5952425",
   github: "https://github.com/Meraj1312",
   githubLabel: "github.com/Meraj1312",
-  resumeUrl: null as string | null, // TODO: résumé link or PDF
+  resumeUrl: "/Mohammad-Meraj-Resume.pdf" as string | null, // checked 2026-12-09: no phone, address, email or DOB
   tryhackmeUrl: null as string | null, // TODO: TryHackMe profile URL
 
   available: true,
