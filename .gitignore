@@ -17,3 +17,7 @@ node_modules
 audit/
 .next-preview/
 .next-build/
+
+# Local only (owner request, 2026-12-09)
+reference/
+tsconfig.tsbuildinfo
