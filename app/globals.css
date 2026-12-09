@@ -882,3 +882,7 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
 .learning-strip .row-meta a { margin-left: 0.25rem; }
 /* Long URLs (repo links) wrap instead of widening the panel on phones. */
 .console a[href^="http"] { overflow-wrap: anywhere; }
+
+/* Tag index */
+.tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
+.tag-count { font-size: 0.8125rem; color: var(--muted); }

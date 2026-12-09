@@ -14,7 +14,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ tag: string }> }): Promise<Metadata> {
   const { tag } = await params;
-  return { title: `Tagged ${tag}`, alternates: { canonical: `/writeups/tags/${tag}` } };
+  return {
+    title: `Tagged ${tag}`,
+    description: `Write-ups tagged ${tag}.`,
+    alternates: { canonical: `/writeups/tags/${tag}` },
+  };
 }
 
 export default async function TagPage({ params }: { params: Promise<{ tag: string }> }) {
@@ -23,7 +27,7 @@ export default async function TagPage({ params }: { params: Promise<{ tag: strin
   if (items.length === 0) notFound();
   return (
     <div className="container console">
-      <Panel id="tag" title={`Tag: ${tag}`} weight="primary" level={1} aside={<Link href="/writeups">all write-ups</Link>}>
+      <Panel id="tag" title={`Tag: ${tag}`} weight="primary" level={1} aside={<Link href="/writeups/tags">All tags</Link>}>
         <WriteupList items={items} />
       </Panel>
     </div>

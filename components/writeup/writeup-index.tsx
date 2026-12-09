@@ -57,7 +57,11 @@ export function WriteupIndex({ section, filters }: { section?: SectionKey; filte
 
   return (
     <div className="container console">
-      <Panel id="index" title={title} weight="primary" level={1} aside={`${results.length} of ${scoped.length}`}>
+      <Panel id="index" title={title} weight="primary" level={1} aside={
+          <>
+            {results.length} of {scoped.length} · <Link href="/writeups/tags">All tags</Link>
+          </>
+        }>
         <nav aria-label="Sections" className="section-tabs">
           <ul>
             <li>

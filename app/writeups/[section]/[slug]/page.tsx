@@ -28,16 +28,23 @@ function describe(w: WriteupMeta) {
   return [w.platform, SECTIONS[w.section].singular.toLowerCase(), "write-up"].filter(Boolean).join(" ");
 }
 
+/** The owner's summary if there is one; otherwise facts from the frontmatter only. */
+function metaDescription(w: WriteupMeta) {
+  if (w.summary) return w.summary;
+  const facts = [w.os, w.difficulty].filter(Boolean).join(", ");
+  return `${w.title}: ${describe(w)}${facts ? ` (${facts})` : ""}.`;
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { section, slug } = await params;
   const w = getWriteup(section, slug);
   if (!w) return {};
   return {
     title: `${w.title}, ${describe(w)}`,
-    description: w.summary,
+    description: metaDescription(w),
     alternates: { canonical: w.href },
     robots: w.published ? undefined : { index: false, follow: false },
-    openGraph: { type: "article", title: w.title, description: w.summary, url: w.href },
+    openGraph: { type: "article", title: w.title, description: metaDescription(w), url: w.href },
   };
 }
 
