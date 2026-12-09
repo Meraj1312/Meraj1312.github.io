@@ -43,6 +43,20 @@ export function maskFlags(body: string): { body: string; masked: number } {
   return { body: out.join("\n"), masked };
 }
 
+// HTB challenge flags, e.g. HTB{s0me_text}. "HTB{}" (empty, used in code
+// comparisons) is left alone; "HTB{...}" placeholders are masked too, harmlessly.
+const HTB_FLAG = /HTB\{[^}\s]+\}/g;
+
+/** Replace HTB{...} challenge flags with FLAG_MASK. Render-time only. */
+export function maskHtbFlags(body: string): { body: string; masked: number } {
+  let masked = 0;
+  const out = body.replace(HTB_FLAG, () => {
+    masked++;
+    return FLAG_MASK;
+  });
+  return { body: out, masked };
+}
+
 /** Drop a body "**Date:** <importDate>" line: that date was the import date, not when the post was written. */
 export function hideImportDate(body: string, importDate?: string): string {
   if (!importDate) return body;
