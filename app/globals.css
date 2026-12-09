@@ -617,11 +617,7 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
   line-height: 1.45;
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  background:
-    linear-gradient(to right, var(--panel) 30%, transparent) left / 2rem 100% no-repeat local,
-    linear-gradient(to left, var(--panel) 30%, transparent) right / 2rem 100% no-repeat local,
-    linear-gradient(to right, color-mix(in srgb, var(--text) 12%, transparent), transparent) left / 0.75rem 100% no-repeat scroll,
-    linear-gradient(to left, color-mix(in srgb, var(--text) 12%, transparent), transparent) right / 0.75rem 100% no-repeat scroll;
+  background: var(--panel);
 }
 .prose table {
   width: 100%;
@@ -886,3 +882,18 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
 /* Tag index */
 .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; }
 .tag-count { font-size: 0.8125rem; color: var(--muted); }
+
+/* The one gradient on the site: a faint vertical fade on the Operator note
+   panel, top slightly lighter than the panel colour. Same hue, no new colours.
+   Light theme: the panel is pure white, so "lighter" is impossible; instead the
+   bottom settles 3% toward the page colour, which gives the same top-light look. */
+.panel.note-panel {
+  background: linear-gradient(to bottom, var(--panel), color-mix(in srgb, var(--panel) 97%, var(--bg)));
+}
+:root[data-theme="dark"] .panel.note-panel {
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--panel) 97%, white), var(--panel));
+}
+
+/* "What I work with": labelled sub-groups (AD & Windows) */
+.skill-subs { display: grid; gap: 0.5rem; }
+.skill-sub-label { font-size: 0.8125rem; color: var(--muted); margin-bottom: 0.0625rem; }

@@ -46,7 +46,6 @@ export default function CodeBlock({
         before:inset-0
         before:pointer-events-none
         before:rounded-2xl
-        before:bg-[radial-gradient(circle_at_top_left,rgba(168,85,247,.16),transparent_35%),radial-gradient(circle_at_top_right,rgba(59,130,246,.14),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(34,197,94,.12),transparent_35%)]
         before:opacity-100
 
         hover:border-violet-400/40

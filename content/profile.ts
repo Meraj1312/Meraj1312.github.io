@@ -19,7 +19,7 @@ export const profile = {
   tryhackmeUrl: null as string | null, // TODO: TryHackMe profile URL
 
   available: true,
-  /** First line of the Operator note. The owner's own sentence, lightly edited (version 1, chosen 2026-12-09). */
+  /** Last paragraph of the Operator note. The owner's own sentence, lightly edited (version 1, chosen 2026-12-09). */
   otSentence:
     "I'm intrigued by how legacy industrial equipment around the world stays protected and communicates securely inside its own network, even when it is exposed to the internet, directly or indirectly. That equipment also has to hold up against human error: USB drives, plugged-in media and social engineering.",
   lookingFor:

@@ -115,10 +115,7 @@ export default function Markdown({ content }: Props) {
                   border
                   border-violet-500/25
 
-                  bg-gradient-to-r
-                  from-violet-500/10
-                  via-blue-500/10
-                  to-violet-500/10
+                  bg-violet-500/10
 
                   px-2.5
                   py-1

@@ -5,7 +5,7 @@ import { AlertStackArchitecture } from "@/components/site/alertstack-architectur
 import { LearningStrip } from "@/components/site/learning-strip";
 import { Panel } from "@/components/site/panel";
 import { ContactBlock } from "@/components/site/contact-block";
-import { SkillList } from "@/components/site/skill-list";
+import { SkillGroupBody } from "@/components/site/skill-list";
 import { Todo } from "@/components/site/todo";
 import { modbusFunctionCodes } from "@/content/artifacts";
 import { profile } from "@/content/profile";
@@ -50,9 +50,8 @@ export default function HomePage() {
       </h1>
 
       <div className="console-row wide-narrow">
-        <Panel id="note" title="Operator note" weight="primary">
+        <Panel id="note" title="Operator note" weight="primary" className="note-panel">
           <div className="intro">
-            <p>{profile.otSentence}</p>
             <p>
               I work on industrial control system security. I build monitoring and training tools
               for OT networks and work through ICS challenges on {doneProtocols}.
@@ -61,6 +60,7 @@ export default function HomePage() {
               On the IT side I attack Active Directory, Windows, Linux and web targets on Hack The
               Box and TryHackMe, and write them up.
             </p>
+            <p>{profile.otSentence}</p>
           </div>
           <p className="note-links">
             <Link href="/contact">Contact</Link> · <Link href="/writeups">Write-ups</Link> ·{" "}
@@ -178,7 +178,7 @@ export default function HomePage() {
               <div key={g.group} className={`domain-${g.domain}`}>
                 <dt>{g.group}</dt>
                 <dd>
-                  <SkillList items={g.items} />
+                  <SkillGroupBody items={g.items} />
                 </dd>
               </div>
             ))}
