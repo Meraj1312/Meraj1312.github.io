@@ -23,15 +23,15 @@ export async function getMarkdownFiles(repo: string): Promise<DocFile[]> {
     throw new Error(`Unable to load ${repo}`);
   }
 
-  const files = await res.json();
+  const files = (await res.json()) as (DocFile & { type: string })[];
 
   return files
     .filter(
-      (f: any) =>
+      (f) =>
         f.type === "file" &&
         f.name.toLowerCase().endsWith(".md")
     )
-    .sort((a: any, b: any) => {
+    .sort((a, b) => {
       if (a.name === "README.md") return -1;
       if (b.name === "README.md") return 1;
 

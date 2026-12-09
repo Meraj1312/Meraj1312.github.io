@@ -6,10 +6,23 @@ __v0_jsx-dev-runtime.ts
 .v0-trash/
 .vercel/
 
-# Environment variables
-.env*.local
+# Environment variables (all of them, never committed)
+.env*
 
 # Common ignores
 node_modules
 .next/
 .DS_Store
+.mcp.json
+audit/
+.next-preview/
+.next-build/
+
+# Local only (owner request, 2026-12-09)
+reference/
+tsconfig.tsbuildinfo
+out/
+
+# Logs
+*.log
+npm-debug.log*

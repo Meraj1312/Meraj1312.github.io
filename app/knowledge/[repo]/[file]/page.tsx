@@ -15,7 +15,7 @@ interface Props {
 export default async function DocPage({ params }: Props) {
   const { repo, file } = await params;
 
-  if (!KNOWLEDGE_REPOS.includes(repo as any)) {
+  if (!(KNOWLEDGE_REPOS as readonly string[]).includes(repo)) {
     notFound();
   }
 

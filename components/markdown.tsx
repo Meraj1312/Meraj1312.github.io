@@ -1,7 +1,6 @@
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import CodeBlock from "./CodeBlock";
-import { slugify } from "@/lib/markdown";
 import React from "react";
 import rehypeSlug from "rehype-slug";
 interface Props {
@@ -81,7 +80,7 @@ export default function Markdown({ content }: Props) {
         rehypePlugins={[rehypeSlug]}
         components={{
          pre({ children }) {
-            const child = children as React.ReactElement<any>;
+            const child = children as React.ReactElement<{ className?: string; children?: React.ReactNode }>;
 
             if (!child?.props) {
               return <pre>{children}</pre>;
@@ -90,7 +89,6 @@ export default function Markdown({ content }: Props) {
             const language =
               child.props.className?.replace("language-", "") ?? "text";
 
-            console.log(child.props.children);
             const code = String(child.props.children).replace(/\n$/, "");
 
             return (
@@ -117,10 +115,7 @@ export default function Markdown({ content }: Props) {
                   border
                   border-violet-500/25
 
-                  bg-gradient-to-r
-                  from-violet-500/10
-                  via-blue-500/10
-                  to-violet-500/10
+                  bg-violet-500/10
 
                   px-2.5
                   py-1

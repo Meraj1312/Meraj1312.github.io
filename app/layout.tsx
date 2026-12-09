@@ -1,61 +1,78 @@
-
-import { BackgroundGrid } from "@/components/background-grid";
-import { Analytics } from "@vercel/analytics/next";
-import { CyberNav } from "@/components/cyber-nav";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, IBM_Plex_Sans, Source_Serif_4 } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+
+import { SiteHeader } from "@/components/site/site-header";
+import { SiteFooter } from "@/components/site/site-footer";
+import { themeScript } from "@/components/site/theme-toggle";
+import { profile } from "@/content/profile";
+import { SITE_URL } from "@/lib/site";
+import { siteDescription } from "@/lib/skills";
 
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-plex-sans",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
+  display: "swap",
+});
+
+const sourceSerif = Source_Serif_4({
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["opsz"],
+  variable: "--font-source-serif",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Mohammad Meraj",
-    template: "%s • Mohammad Meraj",
+    default: `${profile.name}, ${profile.title}`,
+    template: `%s · ${profile.name}`,
   },
-
-  description:
-    "Security research, penetration testing, Active Directory, exploit development, detection engineering, SIEM projects, and offensive security documentation.",
-
-  metadataBase: new URL("https://your-domain.com"),
+  description: siteDescription(),
+  authors: [{ name: profile.name }],
+  // No site-wide canonical: each page sets its own, so pages never point at home.
+  openGraph: { type: "website", siteName: profile.name, locale: "en_GB" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#09090b",
+  // Matches the default (dark) theme's panel colour, whatever the OS preference.
+  themeColor: "#363b41",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
+      // Dark (graphite) is the default for everyone; the inline theme script
+      // switches to light only if the visitor chose it before.
+      data-theme="dark"
+      className={`${plexSans.variable} ${plexMono.variable} ${sourceSerif.variable}`}
       suppressHydrationWarning
     >
-      <body className="bg-background text-foreground antialiased">
-        <BackgroundGrid />
-
-        <div className="scanlines pointer-events-none" />
-
-        <CyberNav />
-
-        <main className="relative z-10 pt-16">
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <SiteHeader />
+        <main id="main" className="site-main">
           {children}
         </main>
-
+        <SiteFooter />
         <Analytics />
       </body>
     </html>

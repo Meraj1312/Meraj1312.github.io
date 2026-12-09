@@ -1,0 +1,66 @@
+source_file,section,platform,os,difficulty,date,summary,"summary_DRAFT (proposal only, edit or copy into summary)",tags,existing_site_values (reference only),retired_status (verify on HTB),notes
+Write-Ups/abducted.md,,,Linux,Medium,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/anubis.md,,,Windows,Insane,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Insane,"confirmed by me, 2026-12-09",
+Write-Ups/apt.md,,,Windows,Insane,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Insane,"confirmed by me, 2026-12-09",
+Write-Ups/armageddon.md,,,Linux,Easy,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/bank.md,,,Linux,Easy,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/bastard.md,,,Windows,Medium,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/beep.md,,,Linux,Easy,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/blackfield.md,,,Windows,Hard,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Hard,"confirmed by me, 2026-12-09",
+Write-Ups/blocky.md,,,Linux,Easy,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/bounty.md,,,Windows,Easy,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/brainfuck.md,,,Linux,Insane,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Insane,"confirmed by me, 2026-12-09",
+Write-Ups/chatterbox.md,,,Windows,Medium,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/conceal.md,,,Windows,Medium,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Hard,"confirmed by me, 2026-12-09",
+Write-Ups/darkzero.md,,,Windows,Hard,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Hard,"confirmed by me, 2026-12-09",
+Write-Ups/delivery.md,,,Linux,Easy,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/devel.md,,,Windows,Easy,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/doctor.md,,,Linux,Easy,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/escape.md,,,Windows,Medium,,,(draft pending: needs the Write-Ups clone),,none (site showed Linux/Easy fallback),"confirmed by me, 2026-12-09",
+Write-Ups/forlic.md,,,Linux,Easy,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/friendzone.md,,,Linux,Easy,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/horizontall.md,,,Linux,Easy,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/intelligence.md,,,Windows,Medium,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/jarvis.md,,,Linux,Medium,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/jerry.md,,,Windows,Easy,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/legacy.md,,,Windows,Easy,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/love.md,,,Windows,Easy,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/magic.md,,,Linux,Medium,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/mango.md,,,Linux,Medium,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/monitored.md,,,Linux,Medium,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/nineveh.md,,,Linux,Medium,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/object.md,,,Windows,Hard,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Hard,"confirmed by me, 2026-12-09",
+Write-Ups/openadmin.md,,,Linux,Easy,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/ophiuchi.md,,,Linux,Medium,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/orion.md,,,Linux,Easy,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/pit.md,,,Linux,Medium,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/poison.md,,,FreeBSD,Medium,,,(draft pending: needs the Write-Ups clone),,os=FreeBSD; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/sea.md,,,Linux,Easy,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/secnotes.md,,,Windows,Medium,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/silo.md,,,Windows,Medium,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/sunday.md,,,Solaris,Easy,,,(draft pending: needs the Write-Ups clone),,os=Solaris; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/support.md,,,Windows,Easy,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Easy,"confirmed by me, 2026-12-09",
+Write-Ups/ten.md,,,Linux,Hard,,,(draft pending: needs the Write-Ups clone),,os=Linux; difficulty=Hard,"confirmed by me, 2026-12-09",
+Write-Ups/vulncicada.md,,,Windows,Medium,,,(draft pending: needs the Write-Ups clone),,os=Windows; difficulty=Medium,"confirmed by me, 2026-12-09",
+Write-Ups/0day/ (folder),thm,TryHackMe,,,,,(draft pending: needs the Write-Ups clone),,none,"confirmed by me, 2026-12-09",folder contents not visible offline; file name unknown
+Write-Ups/Bolt/ (folder),thm,TryHackMe,Linux,,,,(draft pending: needs the Write-Ups clone),,none,"confirmed by me, 2026-12-09",folder contents not visible offline; file name unknown
+Write-Ups/Bugged/ (folder),thm,TryHackMe,,,,,(draft pending: needs the Write-Ups clone),,none,"confirmed by me, 2026-12-09",folder contents not visible offline; file name unknown
+Write-Ups/CyberHeroes/ (folder),thm,TryHackMe,Linux,,,,(draft pending: needs the Write-Ups clone),,none,"confirmed by me, 2026-12-09",folder contents not visible offline; file name unknown
+Write-Ups/Dogcat/ (folder),thm,TryHackMe,,,,,(draft pending: needs the Write-Ups clone),,none,"confirmed by me, 2026-12-09",folder contents not visible offline; file name unknown
+Write-Ups/HealthGPT/ (folder),thm,TryHackMe,,,,,(draft pending: needs the Write-Ups clone),,none,"confirmed by me, 2026-12-09",folder contents not visible offline; file name unknown
+Write-Ups/Kenobi/ (folder),thm,TryHackMe,,,,,(draft pending: needs the Write-Ups clone),,none,"confirmed by me, 2026-12-09",folder contents not visible offline; file name unknown
+content/writeups/machines/breach/index.md,machine,,Windows,Medium,,,"DRAFT: Guest-writable SMB share to NTLM theft, Kerberoasting an MSSQL service account, a silver ticket for SQL sysadmin, then xp_cmdshell and GodPotato to SYSTEM.",,"category=machines; difficulty=medium; date_completed=2026-09-08; tags=htb,machine,windows,active_directory,smb,ntlm_theft,responder,kerberoasting,silver_ticket,mssql,godpotato","confirmed by me, 2026-12-09",section set from your answer #5; date 2026-09-08 looks like a bulk import date
+content/writeups/challenges/dressrosa-reactor/index.md,challenge,,,Medium,,,"DRAFT: Taking over a reactor's OPC UA PLC interface to force a meltdown, with a web SCADA HMI showing the plant state.",,"category=hardware; difficulty=medium; date_completed=2026-03-24; tags=htb,challenge,ics,scada,opc_ua,plc,nuclear_reactor","confirmed by me, 2026-12-09",section set from your answer #5
+content/writeups/challenges/factory/index.md,challenge,,,Easy,,,"DRAFT: Regaining control of a halted water-storage PLC by writing coils over Modbus RTU through a TCP gateway, using the ladder logic diagram as a map.",,"category=hardware; difficulty=easy; date_completed=2026-02-03; tags=htb,challenge,ics,scada,modbus,plc,ladder_logic",ACTIVE: keep unpublished until retired,section set from your answer #5
+content/writeups/challenges/flow-override/index.md,challenge,,,Medium,,,"DRAFT: Disrupting three pieces of water treatment equipment by writing to a Siemens PLC over S7comm with snap7, while watching the web HMI.",,"category=hardware; difficulty=medium; date_completed=2026-03-06; tags=htb,challenge,ics,scada,s7comm,snap7,plc,siemens,water_treatment","confirmed by me, 2026-12-09",section set from your answer #5
+content/writeups/challenges/intrusion/index.md,challenge,,,Easy,,,"DRAFT: Finding which Modbus holding registers an attacker wrote in a pcap, then reading them from the live device to recover the flag.",,"category=hardware; difficulty=easy; date_completed=2026-09-08; tags=htb,challenge,ics,scada,modbus,pcap,forensics","confirmed by me, 2026-12-09",section set from your answer #5; date 2026-09-08 looks like a bulk import date
+content/writeups/sherlocks/knock-knock/index.md,sherlock,,,Medium,,,"DRAFT: Rebuilding an intrusion from one pcap: port scan, FTP password spray, port knocking to an internal FTP, leaked credentials, OSINT and a ransomware download.",,"category=forensics; difficulty=medium; date_completed=2026-09-08; tags=htb,sherlock,forensics,pcap,ftp,port_knocking,password_spray,osint,ransomware","confirmed by me, 2026-12-09",section set from your answer #5; date 2026-09-08 looks like a bulk import date
+content/writeups/challenges/slippy/index.md,challenge,,,Easy,,,DRAFT: Flask firmware-upload portal where a user-controlled archive filename lets you overwrite application files and get code execution in debug mode.,,"category=web; difficulty=easy; date_completed=2026-09-08; tags=htb,challenge,ics,scada,web,flask,path_traversal,file_upload,ssti,zip_slip","confirmed by me, 2026-12-09",section set from your answer #5; date 2026-09-08 looks like a bulk import date
+content/writeups/challenges/sneak-peek/index.md,challenge,,,Easy,,,DRAFT: Reverse-engineering a PLC's custom Modbus function code with pymodbus to dump its memory block and recover the secret.,,"category=hardware; difficulty=easy; date_completed=2026-09-08; tags=htb,challenge,ics,scada,plc,modbus,md5,firmware","confirmed by me, 2026-12-09",section set from your answer #5; date 2026-09-08 looks like a bulk import date
+content/writeups/challenges/state-of-emergency/index.md,challenge,,,Medium,,,DRAFT: Following a PDF brief of a water facility's PLCs and flipping coils over Modbus to flush both tanks and stop a contamination attack.,,"category=hardware; difficulty=medium; date_completed=2026-09-08; tags=htb,challenge,ics,scada,modbus,plc,htb_business,dirty_money","confirmed by me, 2026-12-09",section set from your answer #5; date 2026-09-08 looks like a bulk import date
+content/writeups/challenges/steel-mountain/index.md,challenge,,,Medium,,,DRAFT: Using the BACnet interface of a building management system to reach the tape storage room and destroy the tapes.,,"category=hardware; difficulty=medium; date_completed=2026-01-31; tags=htb,challenge,ics,scada,bacnet,bms,building_automation","confirmed by me, 2026-12-09",section set from your answer #5
+content/writeups/challenges/watch-tower/index.md,challenge,,,Very Easy,,,DRAFT: Recovering a flag hidden in Modbus Write Multiple Registers commands captured in a pcap.,,"category=hardware; difficulty=very_easy; date_completed=2026-09-08; tags=htb,challenge,ics,scada,modbus,forensics,pcap","confirmed by me, 2026-12-09",section set from your answer #5; date 2026-09-08 looks like a bulk import date
+content/writeups/challenges/watersnake/index.md,challenge,,,Easy,,,"DRAFT: Java Spring water-tank dashboard where a SnakeYAML firmware-update endpoint deserializes arbitrary classes, leading to RCE.",,"category=web; difficulty=easy; date_completed=2026-09-08; tags=htb,challenge,ics,scada,web,java,snakeyaml,deserialization,rce","confirmed by me, 2026-12-09",section set from your answer #5; date 2026-09-08 looks like a bulk import date
+public/images/writeups/bedside.png (image only),,,,,,,,,none,CANNOT CONFIRM,"cover image exists but no write-up file found. Missing write-up, or delete the image?"
+public/images/writeups/darkzeroreturns.png (image only),,,,,,,,,none,CANNOT CONFIRM,"cover image exists but no write-up file found. Missing write-up, or delete the image?"
+public/images/writeups/paperwork.png (image only),,,,,,,,,none,CANNOT CONFIRM,"cover image exists but no write-up file found. Missing write-up, or delete the image?"

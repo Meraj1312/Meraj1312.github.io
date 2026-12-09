@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prototype B: protocol spec · Mohammad Meraj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/*
+  Concept: the home page as a protocol specification, in the style of an
+  IETF RFC. One monospace face, a 72-column measure, numbered sections,
+  a dotted-leader contents list. The worked example in Appendix A is real:
+  the custom Modbus function code from the Sneak peek write-up.
+*/
+:root{--bg:#fbfaf7;--text:#1c1d1f;--muted:#5c5b57;--line:#dedad2;--accent:#94600f;--well:#f2f0eb;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+@media (prefers-color-scheme: dark){:root{--bg:#131517;--text:#e4e2dd;--muted:#9c9a94;--line:#2b2f35;--accent:#e2a54a;--well:#1a1d21}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);font:15px/1.6 var(--mono)}
+body{padding:40px 20px 80px}
+.doc{max-width:76ch;margin:0 auto}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1{font-size:15px;font-weight:600;text-align:center;margin:32px 0 28px}
+h2{font-size:15px;font-weight:600;margin:36px 0 10px}
+h3{font-size:15px;font-weight:500;margin:22px 0 8px}
+p,ul,ol,dl,pre,table{margin-bottom:12px}
+p,li,dd{max-width:72ch}
+.indent{padding-left:3ch}
+ul,ol{padding-left:6ch}
+li+li{margin-top:2px}
+
+/* RFC front matter */
+.front{display:grid;grid-template-columns:1fr auto;gap:0 3ch;color:var(--muted);font-size:14px}
+.front .r{text-align:right}
+.front b{color:var(--text);font-weight:500}
+
+/* Contents with dotted leaders */
+.toc{list-style:none;padding-left:3ch}
+.toc li{display:flex;gap:1ch}
+.toc a{color:var(--text);text-decoration:none}
+.toc a:hover{color:var(--accent);text-decoration:underline}
+.toc .lead{flex:1;border-bottom:1px dotted var(--muted);transform:translateY(-.35em)}
+.toc .sub{padding-left:3ch}
+
+/* Figures */
+pre{background:var(--well);border:1px solid var(--line);padding:12px 14px;overflow-x:auto;font-size:13.5px;line-height:1.45}
+.figcap{text-align:center;color:var(--muted);font-size:13.5px;margin-top:-4px}
+
+table{border-collapse:collapse;font-size:14px;width:100%}
+th,td{text-align:left;padding:3px 10px 3px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted)}
+.tablewrap{overflow-x:auto;padding-left:3ch}
+
+.kw{font-weight:600}
+dl.addr{padding-left:3ch}
+dl.addr dt{float:left;width:11ch;color:var(--muted)}
+dl.addr dd{margin-left:11ch}
+.todo{color:var(--accent);border:1px dashed var(--accent);padding:0 3px;font-size:13px}
+footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;gap:2ch;flex-wrap:wrap}
+@media(max-width:560px){table{min-width:34rem}html{font-size:13.5px}body{padding:24px 14px 60px}.front{grid-template-columns:1fr}.front .r{text-align:left;margin-top:8px}}
+</style>
+</head>
+<body>
+<main class="doc">
+
+  <nav aria-label="Main" style="font-size:14px;margin-bottom:24px">
+    <a href="#" aria-current="page">[home]</a>&nbsp; <a href="#">[write-ups]</a>&nbsp; <a href="#">[projects]</a>&nbsp; <a href="#contact">[contact]</a>
+  </nav>
+
+  <header class="front">
+    <div>Independent Submission<br>Category: Informational<br>Status: Open to roles</div>
+    <div class="r"><b>M. Meraj</b><br>OT security, offensive IT<br>December 2026</div>
+  </header>
+
+  <h1>Mohammad Meraj: OT Security, with Offensive IT Skills</h1>
+
+  <h2 id="abstract">Abstract</h2>
+  <p class="indent">This document describes one entry-level security practitioner. Primary
+  focus: industrial control systems and the protocols they speak. Secondary:
+  attacking the IT networks around them. Credentials: CompTIA Security+,
+  TryHackMe top 2%, Hack The Box practice since April 2026.</p>
+
+  <h2>Table of Contents</h2>
+  <ol class="toc">
+    <li><a href="#s1">1. Introduction</a><span class="lead"></span><span>1</span></li>
+    <li><a href="#s3">2. Implementations (Projects)</a><span class="lead"></span><span>2</span></li>
+    <li><a href="#s4">3. Interoperability Notes (Write-ups)</a><span class="lead"></span><span>2</span></li>
+    <li><a href="#s5">4. Supported Protocols and Tools</a><span class="lead"></span><span>3</span></li>
+    <li><a href="#appa">Appendix A. Worked Example: Function Code 0x64</a><span class="lead"></span><span>3</span></li>
+    <li><a href="#contact">Author's Address</a><span class="lead"></span><span>4</span></li>
+  </ol>
+
+  <h2 id="s1">1. Introduction</h2>
+  <p class="indent">I work on industrial control system security. I build monitoring and
+  training tools for OT networks and work through ICS challenges on Modbus,
+  S7comm, OPC UA and BACnet. On the IT side I attack Active Directory,
+  Windows, Linux and web targets on Hack The Box and TryHackMe, and write
+  them up.</p>
+  <p class="indent">The key words <span class="kw">LOOKING FOR</span> in this document are to be interpreted
+  as: entry-level OT/ICS security roles, and IT penetration testing roles
+  where OT is part of the work.</p>
+
+
+  <h2 id="s3">2. Implementations (Projects)</h2>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Name</th><th>Area</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#">AlertStack OT</a></td><td>OT</td><td>OT/ICS security monitoring and detection platform. Python.</td></tr>
+        <tr><td><a href="#">LadderLogicLearningLab</a></td><td>OT</td><td>Browser-based PLC ladder logic lab: deterministic simulator, challenges, water tank simulation.</td></tr>
+        <tr><td>PayloadForge</td><td>IT</td><td><span class="todo">TODO</span></td></tr>
+        <tr><td><a href="#">Drupalgeddon2 lab</a></td><td>IT</td><td>Docker environment for CVE-2018-7600 on Drupal 7.56.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2 id="s4">3. Interoperability Notes (Write-ups)</h2>
+  <p class="indent">Recent write-ups. Full index: <a href="#">/writeups</a>.</p>
+  <ul>
+    <li><a href="#">Flow Override</a>: S7comm, Siemens PLC, water treatment. HTB challenge, medium.</li>
+    <li><a href="#">Dressrosa Reactor</a>: OPC UA PLC, reactor HMI. HTB challenge, medium.</li>
+    <li><a href="#">Sneak peek</a>: custom Modbus function code. HTB challenge, easy. See <a href="#appa">Appendix A</a>.</li>
+    <li><a href="#">Breach</a>: Active Directory, Kerberos, MSSQL. HTB machine, medium.</li>
+  </ul>
+
+  <h2 id="s5">4. Supported Protocols and Tools</h2>
+  <p class="indent">4.1. OT: Modbus (pymodbus), S7comm (snap7), OPC UA, BACnet, ladder logic,
+  ICS traffic analysis in Wireshark.</p>
+  <p class="indent">4.2. AD and Windows: NetExec, Impacket, Responder, BloodHound,
+  Kerberoasting, silver tickets.</p>
+  <p class="indent">4.3. Detection: <span class="todo">TODO</span></p>
+
+  <h2 id="appa">Appendix A. Worked Example: Function Code 0x64</h2>
+  <p class="indent">From the HTB challenge Sneak peek. The PLC exposes a user-defined
+  Modbus function code on TCP. I drove it with pymodbus by registering a
+  custom request/response pair on the socket framer.</p>
+
+<pre aria-label="PDU layout">
+ 0                   1                   2
+ 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 ...
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| Function=0x64 |    Session    |     Code      | Data ...
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+</pre>
+  <p class="figcap">Figure 1: Request PDU</p>
+
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Code</th><th>Name</th></tr></thead>
+      <tbody>
+        <tr><td>0x20</td><td>READ_MEMORY_BLOCK</td></tr>
+        <tr><td>0x21</td><td>WRITE_MEMORY_BLOCK</td></tr>
+        <tr><td>0x22</td><td>GET_SECRET</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="figcap">Table 1: Sub-commands</p>
+
+  <p class="indent">A 16-bit response status of 0xE009 means "Authorization Error:
+  Invalid password". The memory block holding the password hash can be read
+  and written without authentication, which is the flaw. Full walk-through:
+  <a href="#">Sneak peek</a>.</p>
+
+  <h2 id="contact">Author's Address</h2>
+  <dl class="addr">
+    <dt>Name</dt><dd>Mohammad Meraj</dd>
+    <dt>Email</dt><dd><a href="mailto:meraj13studies@gmail.com">meraj13studies@gmail.com</a></dd>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mohammad-meraj-9b5952425">mohammad-meraj-9b5952425</a></dd>
+    <dt>GitHub</dt><dd><a href="https://github.com/Meraj1312">Meraj1312</a></dd>
+  </dl>
+
+  <footer><span>Meraj</span><span>Prototype B · protocol spec · static mock</span><span>[Page 1]</span></footer>
+</main>
+</body>
+</html>
