@@ -1,7 +1,9 @@
 ---
 title: "Brainfuck"
 section: "machine"
-published: false
+published: true
+difficulty: "Insane"
+os: "Linux"
 platform: "Hack The Box"
 # Not from the CSV, check: section=machine (repo layout); platform=Hack The Box (repo layout)
 ---

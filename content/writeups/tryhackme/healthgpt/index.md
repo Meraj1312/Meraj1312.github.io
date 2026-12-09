@@ -1,7 +1,7 @@
 ---
 title: "HealthGPT"
 section: "thm"
-published: false
+published: true
 platform: "TryHackMe"
 ---
 **Author**: Meraj

@@ -1,10 +1,9 @@
 ---
 title: "CyberHeroes"
 section: "thm"
-published: false
+published: true
 platform: "TryHackMe"
 os: "Linux"
-# Not from the CSV, check: os=Linux (header line 28: "Linux")
 ---
 ```markdown
 # CyberHeroes — Write-Up

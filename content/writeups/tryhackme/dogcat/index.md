@@ -1,7 +1,7 @@
 ---
 title: "Dogcat"
 section: "thm"
-published: false
+published: true
 platform: "TryHackMe"
 ---
 ```markdown

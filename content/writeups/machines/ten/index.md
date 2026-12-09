@@ -1,11 +1,11 @@
 ---
 title: "Ten"
 section: "machine"
-published: false
+published: true
 platform: "Hack The Box"
 os: "Linux"
 difficulty: "Hard"
-# Not from the CSV, check: section=machine (repo layout); platform=Hack The Box (repo layout); os=Linux (header line 3: "Linux (Ubuntu)"); difficulty=Hard (header line 3)
+# Not from the CSV, check: section=machine (repo layout); platform=Hack The Box (repo layout)
 ---
 # HTB: Ten
 

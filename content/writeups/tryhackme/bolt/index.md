@@ -1,10 +1,9 @@
 ---
 title: "Bolt"
 section: "thm"
-published: false
+published: true
 platform: "TryHackMe"
 os: "Linux"
-# Not from the CSV, check: os=Linux (header line 8: "Linux (Ubuntu)")
 ---
 # Penetration Test Write-up: Bolt CMS 3.7.1 Authenticated RCE
 

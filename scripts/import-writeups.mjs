@@ -4,6 +4,12 @@
  * content/writeups/<section>/<slug>/index.md.
  *
  *   node scripts/import-writeups.mjs --src /tmp/Write-Ups [--csv writeups-metadata.csv] [--write]
+ *   node scripts/import-writeups.mjs --update [--write]
+ *
+ * --update re-applies the CSV to posts already in content/writeups: it sets
+ * published, os and difficulty in the frontmatter and leaves the body
+ * byte-for-byte as it is. Rows are matched by source_file (Write-Ups/<name>
+ * or a content/writeups/... path). See applyCsvToExisting() below.
  *
  * Without --write it only prints what it would do (dry run).
  *
@@ -41,9 +47,10 @@ const opt = (name, fallback) => {
 const SRC = opt("--src");
 const CSV = opt("--csv", "writeups-metadata.csv");
 const WRITE = args.includes("--write");
+const UPDATE = args.includes("--update");
 const ROOT = process.cwd();
 
-if (!SRC || !existsSync(SRC)) {
+if (!UPDATE && (!SRC || !existsSync(SRC))) {
   console.error("Usage: node scripts/import-writeups.mjs --src <path to Write-Ups clone> [--csv file] [--write]");
   process.exit(1);
 }
@@ -79,6 +86,84 @@ for (const r of rows) {
   if (m) byKey.set(m[1].toLowerCase(), r);
 }
 
+const yamlStr = (s) => JSON.stringify(String(s)); // JSON strings are valid YAML
+
+/* ---------- --update: re-apply the CSV to existing posts ---------- */
+// Dates that were the import date, not when the post was written. They are
+// moved to `import_date`, which the site never shows (it also hides a body
+// "**Date:** <same value>" line at render time; the file is not changed).
+const IMPORT_DATES = new Set(["2026-09-08"]);
+
+function rowPath(r) {
+  const src = r.source_file ?? "";
+  const m = /^Write-Ups\/([^/]+?)(\.md|\/.*)$/.exec(src);
+  if (m) return join(ROOT, "content", "writeups", m[2] === ".md" ? "machines" : "tryhackme", m[1].toLowerCase(), "index.md");
+  if (src.startsWith("content/writeups/")) return join(ROOT, src);
+  return null; // image-only rows
+}
+
+function setKey(fmLines, key, value) {
+  const line = `${key}: ${typeof value === "boolean" ? value : yamlStr(value)}`;
+  const i = fmLines.findIndex((l) => l.startsWith(`${key}:`));
+  if (i >= 0) fmLines[i] = line;
+  else fmLines.splice(Math.max(1, fmLines.findIndex((l) => l.startsWith("published:")) + 1), 0, line);
+}
+
+function applyCsvToExisting() {
+  let published = 0;
+  let total = 0;
+  for (const r of rows) {
+    const file = rowPath(r);
+    if (!file) continue;
+    if (!existsSync(file)) {
+      console.warn(`! ${r.source_file}: ${relative(ROOT, file)} not found`);
+      continue;
+    }
+    const raw = readFileSync(file, "utf8");
+    const end = raw.indexOf("\n---", 3);
+    const after = raw.indexOf("\n", end + 4) + 1;
+    const head = raw.slice(raw.indexOf("\n") + 1, end);
+    const body = raw.slice(after); // untouched
+    const fmLines = head.split("\n");
+    const isPub = /^confirmed/i.test(r.retired_status ?? "");
+    setKey(fmLines, "published", isPub);
+    if (r.os) setKey(fmLines, "os", r.os);
+    if (r.difficulty) setKey(fmLines, "difficulty", r.difficulty);
+    // date_started/date_completed equal to an import date -> import_date
+    for (const k of ["date_started", "date_completed", "date"]) {
+      const i = fmLines.findIndex((l) => l.startsWith(`${k}:`));
+      const v = i >= 0 ? fmLines[i].slice(k.length + 1).trim().replace(/^"|"$/g, "") : "";
+      if (IMPORT_DATES.has(v)) {
+        fmLines.splice(i, 1);
+        setKey(fmLines, "import_date", v);
+      }
+    }
+    // The YAML note lists values that were not from the CSV; drop the ones the CSV now has.
+    const ni = fmLines.findIndex((l) => l.startsWith("# Not from the CSV, check: "));
+    if (ni >= 0) {
+      const left = fmLines[ni]
+        .slice("# Not from the CSV, check: ".length)
+        .split("; ")
+        .filter((n) => !(r.os && n.startsWith("os=")) && !(r.difficulty && n.startsWith("difficulty=")));
+      if (left.length) fmLines[ni] = `# Not from the CSV, check: ${left.join("; ")}`;
+      else fmLines.splice(ni, 1);
+    }
+    const next = `---\n${fmLines.join("\n")}\n---\n` + body;
+    total++;
+    if (isPub) published++;
+    if (next !== raw) {
+      console.log(`${relative(ROOT, file)}${isPub ? "" : "  (published: false)"}`);
+      if (WRITE) writeFileSync(file, next);
+    }
+  }
+  console.log(`\n${published} of ${total} CSV posts published${WRITE ? "" : " (dry run: nothing written)"}.`);
+}
+
+if (UPDATE) {
+  applyCsvToExisting();
+  process.exit(0);
+}
+
 /* ---------- frontmatter helpers ---------- */
 function splitFrontmatter(text) {
   if (!text.startsWith("---\n") && !text.startsWith("---\r\n")) return { fm: "", body: text };
@@ -88,7 +173,6 @@ function splitFrontmatter(text) {
   return { fm: text.slice(text.indexOf("\n") + 1, end), body: after < 0 ? "" : text.slice(after + 1) };
 }
 
-const yamlStr = (s) => JSON.stringify(String(s)); // JSON strings are valid YAML
 
 function buildFrontmatter(meta, existingFm) {
   const lines = [];

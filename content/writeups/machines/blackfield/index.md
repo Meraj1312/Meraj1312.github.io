@@ -1,7 +1,9 @@
 ---
 title: "Blackfield"
 section: "machine"
-published: false
+published: true
+difficulty: "Hard"
+os: "Windows"
 platform: "Hack The Box"
 # Not from the CSV, check: section=machine (repo layout); platform=Hack The Box (repo layout)
 ---

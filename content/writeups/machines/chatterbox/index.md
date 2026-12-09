@@ -1,11 +1,11 @@
 ---
 title: "Chatterbox"
 section: "machine"
-published: false
+published: true
 platform: "Hack The Box"
 os: "Windows"
 difficulty: "Medium"
-# Not from the CSV, check: section=machine (repo layout); platform=Hack The Box (repo layout); os=Windows (header line 4: "Windows"); difficulty=Medium (header line 3)
+# Not from the CSV, check: section=machine (repo layout); platform=Hack The Box (repo layout)
 ---
 # HTB: Chatterbox
 

@@ -1,11 +1,11 @@
 ---
 title: "Poison"
 section: "machine"
-published: false
+published: true
 platform: "Hack The Box"
 os: "FreeBSD"
 difficulty: "Medium"
-# Not from the CSV, check: section=machine (repo layout); platform=Hack The Box (repo layout); os=FreeBSD (header line 5: "FreeBSD"); difficulty=Medium (header line 6)
+# Not from the CSV, check: section=machine (repo layout); platform=Hack The Box (repo layout)
 ---
 # HTB: Poison
 

@@ -1,11 +1,11 @@
 ---
 title: "Armageddon"
 section: "machine"
-published: false
+published: true
 platform: "Hack The Box"
 os: "Linux"
 difficulty: "Easy"
-# Not from the CSV, check: section=machine (repo layout); platform=Hack The Box (repo layout); os=Linux (header line 6: "CentOS (Linux, SELinux enabled)"); difficulty=Easy (header line 5)
+# Not from the CSV, check: section=machine (repo layout); platform=Hack The Box (repo layout)
 ---
 # HTB: Armageddon
 

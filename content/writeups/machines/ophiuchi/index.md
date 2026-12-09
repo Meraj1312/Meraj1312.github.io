@@ -1,11 +1,11 @@
 ---
 title: "Ophiuchi"
 section: "machine"
-published: false
+published: true
 platform: "Hack The Box"
 os: "Linux"
 difficulty: "Medium"
-# Not from the CSV, check: section=machine (repo layout); platform=Hack The Box (repo layout); os=Linux (header line 3: "Linux"); difficulty=Medium (header line 3)
+# Not from the CSV, check: section=machine (repo layout); platform=Hack The Box (repo layout)
 ---
 # HTB: Ophiuchi
 

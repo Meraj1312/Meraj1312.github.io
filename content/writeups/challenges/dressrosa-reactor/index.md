@@ -1,11 +1,11 @@
 ---
 title: "Dressrosa Reactor"
 section: challenge
-published: false
+published: true
 type: challenge
 platform: Hack The Box
 category: "hardware"
-difficulty: "medium"
+difficulty: "Medium"
 status: Documents
 date_started: 2026-03-24
 date_completed: 2026-03-24

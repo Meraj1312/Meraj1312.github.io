@@ -39,6 +39,8 @@ export interface WriteupMeta {
   difficulty?: string;
   /** ISO date (YYYY-MM-DD) or undefined. */
   date?: string;
+  /** Import date (frontmatter import_date). Never shown; used to hide a matching body date line. */
+  importDate?: string;
   summary?: string;
   tags: string[];
   published: boolean;
@@ -109,6 +111,7 @@ function readOne(sectionDir: string, slug: string): Writeup | null {
     // Only an explicit `date` is shown. The older date_started/date_completed
     // fields are ignored: several look like bulk-import dates (see AUDIT.md C5).
     date: str(data.date),
+    importDate: str(data.import_date),
     summary: str(data.summary),
     tags: Array.isArray(data.tags) ? data.tags.map((t) => normaliseTag(String(t))) : [],
     published: data.published === true || FIXTURE_PUBLISHED,

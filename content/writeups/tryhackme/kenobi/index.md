@@ -1,7 +1,7 @@
 ---
 title: "Kenobi"
 section: "thm"
-published: false
+published: true
 platform: "TryHackMe"
 ---
 # Kenobi - TryHackMe Write-up  

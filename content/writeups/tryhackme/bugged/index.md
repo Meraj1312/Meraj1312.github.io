@@ -1,7 +1,7 @@
 ---
 title: "Bugged"
 section: "thm"
-published: false
+published: true
 platform: "TryHackMe"
 ---
 # IoT MQTT Backdoor Exploitation Write-Up  

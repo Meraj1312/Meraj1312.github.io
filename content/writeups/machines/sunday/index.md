@@ -1,7 +1,9 @@
 ---
 title: "Sunday"
 section: "machine"
-published: false
+published: true
+difficulty: "Easy"
+os: "Solaris"
 platform: "Hack The Box"
 # Not from the CSV, check: section=machine (repo layout); platform=Hack The Box (repo layout)
 ---

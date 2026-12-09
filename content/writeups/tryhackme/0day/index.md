@@ -1,7 +1,7 @@
 ---
 title: "0day"
 section: "thm"
-published: false
+published: true
 platform: "TryHackMe"
 ---
 # 0day — TryHackMe Room Write-Up

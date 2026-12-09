@@ -1,14 +1,13 @@
 ---
 title: "Sneak peek"
 section: challenge
-published: false
+published: true
+import_date: "2026-09-08"
 type: challenge
 platform: Hack The Box
 category: "hardware"
-difficulty: "easy"
+difficulty: "Easy"
 status: Documents
-date_started: 2026-09-08
-date_completed: 2026-09-08
 tags:
   - htb
   - challenge
