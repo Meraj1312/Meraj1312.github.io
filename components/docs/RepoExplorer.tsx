@@ -16,7 +16,7 @@ export default async function RepoExplorer({ repo }: Props) {
         </h2>
 
         <p className="mt-3 text-zinc-400">
-          This repository doesn't contain any Markdown files.
+          This repository doesn&apos;t contain any Markdown files.
         </p>
       </div>
     );

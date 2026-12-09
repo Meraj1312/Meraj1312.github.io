@@ -15,7 +15,7 @@ export default async function RepoPage({
 }: Props) {
   const { repo } = await params;
 
-  if (!KNOWLEDGE_REPOS.includes(repo as any)) {
+  if (!(KNOWLEDGE_REPOS as readonly string[]).includes(repo)) {
     notFound();
   }
 
