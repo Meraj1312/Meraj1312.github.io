@@ -150,3 +150,17 @@ Decision: Prototype A (operator console) for home and index pages; C's single co
 - Write-up titles cleaned of "Writeup" and "HTB:" noise in frontmatter. The H1 is dropped only when it equals the title once that noise is removed.
 - Evidence lists EVIDENCE-LINUX.md and EVIDENCE-AD-WINDOWS.md are for approval only.
 - `NEXT_DIST_DIR` lets a production-preview dev server and a build run next to the dev server.
+
+## Part 7: publishing, evidence, cleanup (2026-12-09)
+
+- The owner confirmed retired status for every post except Factory, which is still active. 61 of 62 published. Factory is dev only.
+- CSV filled with OS and difficulty from the write-ups' headers or the old site values. Anubis, APT and Brainfuck are Insane. `import --update` re-applies the CSV. Bodies are verified byte-identical.
+- The 2026-09-08 import date moved to `import_date` and is hidden on the page.
+- Flag values are masked at render time (4 masked). Hashes and credentials are left as written.
+- Evidence lists approved after a manual line check. The Linux group is visible. Dropped hits are listed with reasons.
+- Home: AlertStack OT diagram and a Modbus function-code panel replace Process view. OT sentence (version 1) is in. OT write-ups are listed first.
+- Project pages for AlertStack OT and LadderLogicLearningLab, with all screenshots. GRFICSv3 moved to a "Currently learning" strip. Web pentesting lab removed.
+- Old GitHub-backed code deleted. Knowledge is noindex and dynamic. The build makes 0 GitHub requests.
+- Redirects for old Write-Ups URLs. GitHub Pages is now a redirect. `out/` is untracked.
+- New: tags index, apple icon, sitemap project pages, factual meta fallbacks, README.
+- Résumé PDF not committed or linked: it names the former employer that must stay off the site.
