@@ -1,6 +1,6 @@
 # AD & Windows evidence list (approved 2026-12-09)
 
-Every item here is backed by a write-up body line where the command runs or the technique is carried out: never frontmatter, tags or a tools-list summary. Write-ups used: frontmatter `os` is Windows (plus Breach).
+Every item here is backed by a write-up body line where the command runs or the technique is carried out: never frontmatter, tags or a tools-list summary. Write-ups used: frontmatter `os` is Windows.
 
 The site shows the 12 to 15 strongest items ("On site: yes"), in the order set in `content/skills.ts`. The rest are evidence-checked but not shown.
 

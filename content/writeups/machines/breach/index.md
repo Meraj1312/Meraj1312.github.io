@@ -2,6 +2,7 @@
 title: "Breach"
 section: machine
 published: true
+os: "Windows"
 import_date: "2026-09-08"
 type: challenge
 platform: Hack The Box
