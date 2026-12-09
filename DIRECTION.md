@@ -210,7 +210,7 @@ Subline in all cases: "Security+ · TryHackMe top 2% · HTB since April 2026".
    3. PayloadForge. **Repo name: `TODO`, please tell me.** I only found the name in the old terminal text.
    4. Drupalgeddon2 lab, CVE-2018-7600 (`Meraj1312/cve-2018-7600-drupalgeddon2-lab`). This name comes from the July export in `out/`. I can't confirm it still exists, so please check.
 
-   `/projects` also covers AlertStack (SIEM), the CPTS cheatsheet (framed as "study notes") and the web pentesting lab (`TODO`: repo name).
+   `/projects` also covers AlertStack (SIEM), the CPTS cheatsheet (framed as "study notes") and CPTS-Cheatsheet. GRFICSv3 sits in a separate "Currently learning" strip.
 4. **Recent write-ups.** The 4 newest published posts.
 5. **What I work with**, grouped in this order: **OT protocols**, then **AD & Windows**, then **Detection**. Each item must be backed by a write-up or repo. You'll see the evidence list before it goes live.
 6. **Certifications.** CompTIA Security+ (date `TODO`). TryHackMe top 2% (profile link `TODO`).
@@ -283,7 +283,7 @@ Net change: about 12 dependencies out, 3 runtime + 2 dev in.
 
 1. **Local `content/` vs build-time fetch.** I recommend local. If you agree, run the `git clone` above when we start Phase 2.
 2. **Dependencies (§7).** OK to add `gray-matter`, `shiki`, `rehype-pretty-code` and `eslint`? Keep or drop `@vercel/analytics`?
-3. **Fourth home project:** PayloadForge, the web pentesting lab, or Conpot? And for Conpot: what's the repo, and what did you build?
+3. **Fourth home project:** PayloadForge or Conpot? (Decided: PayloadForge.) And for Conpot: what's the repo, and what did you build?
 4. **Serif prose:** OK to try Source Serif 4 for write-up bodies, with Plex Sans as the fallback?
 5. **Amber accent:** OK?
 6. **Fill in `writeups-metadata.csv`**, including the `retired_status` column. Until a row is confirmed, that post stays `published: false`.

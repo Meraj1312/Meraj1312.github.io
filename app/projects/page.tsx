@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { LearningStrip } from "@/components/site/learning-strip";
 import { Panel } from "@/components/site/panel";
 import { Todo } from "@/components/site/todo";
 import { type ProjectArea } from "@/content/projects";
@@ -55,7 +56,11 @@ export default function ProjectsPage() {
                       </p>
                       <p className="row-desc">{p.description ?? <Todo>one-line description</Todo>}</p>
                       {p.repo ? (
-                        <p className="row-meta">github.com/{p.repo}</p>
+                        <p className="row-meta">
+                          <a href={`https://github.com/${p.repo}`} rel="noopener noreferrer">
+                            github.com/{p.repo}
+                          </a>
+                        </p>
                       ) : (
                         <p className="row-meta">
                           <Todo>repo link</Todo>
@@ -69,6 +74,7 @@ export default function ProjectsPage() {
           })}
         </div>
       </Panel>
+      <LearningStrip />
     </div>
   );
 }

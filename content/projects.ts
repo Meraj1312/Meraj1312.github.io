@@ -14,6 +14,14 @@
 
 export type ProjectArea = "OT" | "IT";
 
+export interface Screenshot {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
+
 export interface Project {
   name: string;
   repo: string | null; // "owner/name"
@@ -24,6 +32,10 @@ export interface Project {
   draft?: boolean;
   /** Site page for the project, if it has one. The card title links here. */
   page?: string;
+  /** Screenshots for the project page, in order. Files live in public/. */
+  screenshots?: Screenshot[];
+  /** Short factual points for the project page. */
+  points?: string[];
   note?: string; // internal note, not rendered
 }
 
@@ -31,11 +43,44 @@ export const projects: Project[] = [
   {
     name: "AlertStack OT",
     repo: "Meraj1312/alertstack-ot",
-    description: "OT/ICS security monitoring and detection platform.",
+    description:
+      "A self-hosted OT/ICS monitoring lab that collects Suricata and Zeek events for Modbus TCP write activity, normalizes them into one format, scores their risk and shows the results in Grafana. Tested against a simulated Conpot target.",
     area: "OT",
-    stack: ["Python"],
+    stack: ["Python", "FastAPI", "Suricata", "Zeek", "SQLite", "Grafana"],
     featured: true,
     page: "/projects/alertstack-ot",
+    // From the README and the résumé.
+    points: [
+      "Readers follow Suricata EVE JSON and Zeek Modbus logs and send supported write events to a FastAPI endpoint, POST /ot/ingest.",
+      "Zeek requests and responses are paired by connection UID and transaction ID.",
+      "Write function codes 5, 6, 15, 16 and 22 are normalized into one event schema.",
+      "Correlation merges duplicate observations from both sensors and flags repeated writes.",
+      "Risk scoring is an explainable heuristic, not a validated industrial risk model. A detected write attempt does not prove the process changed.",
+      "Events are stored in SQLite with SHA-256 event IDs and charted in Grafana OSS.",
+    ],
+    screenshots: [
+      {
+        src: "/projects/alertstack-ot/grafana-dashboard.png",
+        width: 1466,
+        height: 645,
+        alt: "Grafana dashboard with four panels: Total OT Events (4), Events by Sensor (zeek and suricata, 2 each), Modbus Write Activity Over Time, and OT Risk Severity Distribution (all low).",
+        caption: "Grafana dashboard: events from both sensors, write activity over time and risk severity.",
+      },
+      {
+        src: "/projects/alertstack-ot/alertstack-ot-docs.png",
+        width: 1867,
+        height: 923,
+        alt: "FastAPI interactive docs for AlertStack OT 1.0.0, listing POST /ot/ingest (Ingest Ot Event) and GET /health (Health Check), with validation error schemas.",
+        caption: "The API: one ingest endpoint and a health check.",
+      },
+      {
+        src: "/projects/alertstack-ot/alertstack-ot-architecture.png",
+        width: 1920,
+        height: 1080,
+        alt: "The original AlertStack OT architecture diagram, from Kali Linux and Conpot through Suricata, Zeek, FastAPI, SQLite and Grafana.",
+        caption: "My original architecture diagram, which the version above redraws.",
+      },
+    ],
   },
   {
     name: "LadderLogicLearningLab",
@@ -45,6 +90,38 @@ export const projects: Project[] = [
     area: "OT",
     stack: ["JavaScript"],
     featured: true,
+    page: "/projects/ladderlogic",
+    // From the résumé.
+    points: [
+      "Offline-first app with four parts: Learn, Playground, Component Library and Challenges.",
+      "Runs on a deterministic JavaScript scan-cycle simulator, with no eval and no network dependency.",
+      "Models contacts, series and parallel logic, OTE/OTL/OTU, timers (TON, TOF, TP, RTO) and counters (CTU, CTD, RES).",
+      "Verified with an automated Node.js test suite.",
+      "Scoped as a teaching model, not a vendor PLC emulator. Scan order and vendor differences are documented.",
+    ],
+    screenshots: [
+      {
+        src: "/projects/ladderlogic/learn.png",
+        width: 1862,
+        height: 920,
+        alt: "Learn module 01, Read the rung: a 12-lesson course list, an interactive example with a Start contact and Motor coil, and a quick-check question.",
+        caption: "Learn: short lessons, each with a live example and a quick check.",
+      },
+      {
+        src: "/projects/ladderlogic/playground.png",
+        width: 1865,
+        height: 918,
+        alt: "Playground with a motor starter program: two rungs using a normally open Start contact, a CTU counter and a Motor output coil, beside a component palette and a live tag monitor.",
+        caption: "Playground: build rungs, change tags and follow each scan.",
+      },
+      {
+        src: "/projects/ladderlogic/water-tank.png",
+        width: 1866,
+        height: 923,
+        alt: "Water treatment tank project: a tank at 30% live water level, pump and drain states, and ladder rungs comparing Level against Low and High setpoints.",
+        caption: "Water treatment tank: a ladder-controlled fill sequence with a simulated drain.",
+      },
+    ],
   },
   {
     name: "PayloadForge",
@@ -66,40 +143,42 @@ export const projects: Project[] = [
     note: "Repo confirmed by the owner, 2026-12-09.",
   },
   {
-    name: "GRFICSv3",
-    repo: null, // TODO: repo URL
-    description: null, // TODO: one line
-    area: "OT",
-    stack: [],
-    featured: false,
-    draft: true,
-  },
-  {
-    name: "AlertStack",
+    name: "AlertStack (SIEM)",
     repo: "Meraj1312/alertstack-siem",
-    description: null, // TODO: GitHub description calls it "Finguard … for fintech". Confirm wording.
+    description:
+      "A FastAPI SIEM backend that simulates fintech threat detection: events are normalized, risk-scored and correlated, then checked for account takeover, velocity fraud, geo anomalies and sequence attacks. Alerts carry MITRE mappings and are served through SOC-style APIs.",
     area: "IT",
-    stack: ["Python"],
+    stack: ["Python", "FastAPI"],
     featured: false,
-    draft: true,
   },
   {
-    name: "Web pentesting lab",
-    repo: null, // TODO: repo name
-    description: null,
-    area: "IT",
-    stack: [],
-    featured: false,
-    draft: true,
-  },
-  {
-    name: "CPTS cheatsheet",
+    name: "CPTS-Cheatsheet",
     repo: "Meraj1312/CPTS-Cheatsheet",
-    description: null, // TODO: your wording. GitHub says "A comprehensive cheatsheet for CPTS exam by HackTheBox".
+    description:
+      "Study notes for the HackTheBox CPTS path: Active Directory, attacking common services, file transfer, password attacks and pivoting.",
     area: "IT",
     stack: [],
     featured: false,
-    draft: true,
-    note: "Framed as study notes, not a credential.",
+    note: "Study notes, not a credential.",
+  },
+];
+
+/*
+ * "Currently learning": shown in its own strip, never in the Projects grid.
+ * These are other people's projects used as learning environments.
+ */
+export interface LearningItem {
+  name: string;
+  url: string;
+  urlLabel: string;
+  text: string;
+}
+
+export const learning: LearningItem[] = [
+  {
+    name: "GRFICSv3",
+    url: "https://github.com/mrideout/GRFICSv3",
+    urlLabel: "upstream project",
+    text: "An open-source virtual ICS testbed (a simulated chemical plant with PLC, HMI and attacker VMs) by mrideout. Not my project. I'm using it as a learning environment.",
   },
 ];

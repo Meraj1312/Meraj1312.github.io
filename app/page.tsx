@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { AlertStackArchitecture } from "@/components/site/alertstack-architecture";
+import { LearningStrip } from "@/components/site/learning-strip";
 import { Panel } from "@/components/site/panel";
 import { ContactBlock } from "@/components/site/contact-block";
 import { SkillList } from "@/components/site/skill-list";
@@ -140,6 +141,8 @@ export default function HomePage() {
           ))}
         </ul>
       </Panel>
+
+      <LearningStrip />
 
       <div className={journal.length > 0 ? "console-row wide-narrow" : "console-row single"}>
         {journal.length > 0 && (
