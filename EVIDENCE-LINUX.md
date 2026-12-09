@@ -1,58 +1,56 @@
-# Linux evidence list (for approval; not live)
+# Linux evidence list (approved 2026-12-09)
 
-Built from the imported write-ups. A post counts only when its frontmatter `os` is Linux (taken from the write-up's own header, or the CSV). Machines with no stated OS are left out. Each entry is the first line where the tool or technique appears in that write-up. **These are keyword hits, not proof of use**, so check the line before approving.
+Each item is shown on the site only because a write-up body uses it. The line cited is where the command runs or the technique is carried out, never frontmatter, tags or a tools-list summary. Write-ups: frontmatter `os` is Linux.
 
-## Write-ups used (17)
+| Tool / technique | Write-ups | Evidence (file:line) |
+|---|---|---|
+| nmap | 5 | `content/writeups/machines/abducted/index.md:36`, `content/writeups/machines/bank/index.md:35`, `content/writeups/machines/delivery/index.md:36`, `content/writeups/machines/ten/index.md:21`, `content/writeups/machines/sea/index.md:34` |
+| RustScan | 5 | `content/writeups/machines/abducted/index.md:26`, `content/writeups/machines/bank/index.md:25`, `content/writeups/machines/jarvis/index.md:23`, `content/writeups/machines/magic/index.md:23`, `content/writeups/machines/mango/index.md:26` |
+| ffuf | 6 | `content/writeups/machines/bank/index.md:93`, `content/writeups/machines/delivery/index.md:59`, `content/writeups/machines/doctor/index.md:60`, `content/writeups/machines/jarvis/index.md:70`, `content/writeups/machines/sea/index.md:77`, `content/writeups/machines/ten/index.md:105` |
+| feroxbuster | 4 | `content/writeups/machines/forlic/index.md:132`, `content/writeups/machines/magic/index.md:150`, `content/writeups/machines/monitored/index.md:66`, `content/writeups/machines/pit/index.md:74` |
+| Gobuster | 2 | `content/writeups/machines/friendzone/index.md:189`, `content/writeups/machines/ten/index.md:37` |
+| smbclient / smbmap | 3 | `content/writeups/machines/abducted/index.md:57`, `content/writeups/machines/forlic/index.md:79`, `content/writeups/machines/friendzone/index.md:206` |
+| SNMP enumeration (snmpwalk) | 2 | `content/writeups/machines/monitored/index.md:44`, `content/writeups/machines/pit/index.md:120` |
+| DNS zone transfer | 2 | `content/writeups/machines/bank/index.md:71`, `content/writeups/machines/friendzone/index.md:97` |
+| SQL injection | 3 | `content/writeups/machines/jarvis/index.md:97`, `content/writeups/machines/magic/index.md:124`, `content/writeups/machines/monitored/index.md:81` |
+| sqlmap | 1 | `content/writeups/machines/monitored/index.md:88` |
+| NoSQL injection | 1 | `content/writeups/machines/mango/index.md:73` |
+| LFI / path traversal | 3 | `content/writeups/machines/beep/index.md:137`, `content/writeups/machines/friendzone/index.md:236`, `content/writeups/machines/nineveh/index.md:179` |
+| SSTI (Jinja2) | 1 | `content/writeups/machines/doctor/index.md:104` |
+| Command injection | 4 | `content/writeups/machines/abducted/index.md:82`, `content/writeups/machines/jarvis/index.md:347`, `content/writeups/machines/openadmin/index.md:49`, `content/writeups/machines/sea/index.md:386` |
+| File upload bypass | 3 | `content/writeups/machines/bank/index.md:139`, `content/writeups/machines/magic/index.md:134`, `content/writeups/machines/pit/index.md:187` |
+| Deserialization | 2 | `content/writeups/machines/horizontall/index.md:174`, `content/writeups/machines/ophiuchi/index.md:56` |
+| searchsploit / Exploit-DB | 4 | `content/writeups/machines/armageddon/index.md:50`, `content/writeups/machines/beep/index.md:118`, `content/writeups/machines/nineveh/index.md:109`, `content/writeups/machines/openadmin/index.md:46` |
+| Metasploit | 1 | `content/writeups/tryhackme/bolt/index.md:72` |
+| Hydra | 1 | `content/writeups/machines/nineveh/index.md:163` |
+| John the Ripper | 4 | `content/writeups/machines/armageddon/index.md:198`, `content/writeups/machines/brainfuck/index.md:170`, `content/writeups/machines/openadmin/index.md:199`, `content/writeups/machines/orion/index.md:327` |
+| Hashcat | 3 | `content/writeups/machines/delivery/index.md:235`, `content/writeups/machines/jarvis/index.md:189`, `content/writeups/machines/sea/index.md:294` |
+| SSH key cracking and reuse | 2 | `content/writeups/machines/brainfuck/index.md:162`, `content/writeups/machines/openadmin/index.md:198` |
+| sudo -l abuse | 6 | `content/writeups/machines/armageddon/index.md:236`, `content/writeups/machines/blocky/index.md:180`, `content/writeups/machines/jarvis/index.md:269`, `content/writeups/machines/monitored/index.md:131`, `content/writeups/machines/openadmin/index.md:232`, `content/writeups/machines/ophiuchi/index.md:239` |
+| SUID binaries | 6 | `content/writeups/machines/bank/index.md:185`, `content/writeups/machines/forlic/index.md:375`, `content/writeups/machines/jarvis/index.md:411`, `content/writeups/machines/magic/index.md:343`, `content/writeups/machines/mango/index.md:508`, `content/writeups/machines/monitored/index.md:176` |
+| GTFOBins | 4 | `content/writeups/machines/armageddon/index.md:253`, `content/writeups/machines/jarvis/index.md:432`, `content/writeups/machines/mango/index.md:536`, `content/writeups/machines/openadmin/index.md:240` |
+| PATH hijacking | 1 | `content/writeups/machines/magic/index.md:385` |
+| Cron jobs | 2 | `content/writeups/machines/friendzone/index.md:274`, `content/writeups/machines/nineveh/index.md:240` |
+| pspy | 1 | `content/writeups/machines/friendzone/index.md:263` |
+| LinPEAS | 1 | `content/writeups/machines/delivery/index.md:171` |
+| SSH port forwarding | 2 | `content/writeups/machines/openadmin/index.md:156`, `content/writeups/machines/sea/index.md:368` |
+| Chisel | 2 | `content/writeups/machines/horizontall/index.md:146`, `content/writeups/machines/magic/index.md:245` |
 
-- Abducted: `content/writeups/machines/abducted/index.md`
-- Armageddon: `content/writeups/machines/armageddon/index.md`
-- Bank: `content/writeups/machines/bank/index.md`
-- Beep: `content/writeups/machines/beep/index.md`
-- Blocky: `content/writeups/machines/blocky/index.md`
-- HTB Write-up: Delivery: `content/writeups/machines/delivery/index.md`
-- Doctor: `content/writeups/machines/doctor/index.md`
-- Frolic: `content/writeups/machines/forlic/index.md`
-- FriendZone: `content/writeups/machines/friendzone/index.md`
-- Horizontall: `content/writeups/machines/horizontall/index.md`
-- Mango: `content/writeups/machines/mango/index.md`
-- OpenAdmin: `content/writeups/machines/openadmin/index.md`
-- Ophiuchi: `content/writeups/machines/ophiuchi/index.md`
-- Orion: `content/writeups/machines/orion/index.md`
-- Ten: `content/writeups/machines/ten/index.md`
-- Penetration Test Write-up: Bolt CMS 3.7.1 Authenticated RCE: `content/writeups/tryhackme/bolt/index.md`
-- CyberHeroes — Write-Up: `content/writeups/tryhackme/cyberheroes/index.md`
+## Dropped, and why
 
-## Tools and techniques
-
-| Group | Tool / technique | Write-ups | Evidence (file:line) |
-|---|---|---|---|
-| Enumeration | nmap | 17 | `content/writeups/machines/abducted/index.md:36`, `content/writeups/machines/armageddon/index.md:22`, `content/writeups/machines/bank/index.md:22`, `content/writeups/machines/beep/index.md:22`, `content/writeups/machines/blocky/index.md:22`, `content/writeups/machines/delivery/index.md:36`, `content/writeups/machines/doctor/index.md:36`, `content/writeups/machines/forlic/index.md:37`, `content/writeups/machines/friendzone/index.md:38`, `content/writeups/machines/horizontall/index.md:21`, `content/writeups/machines/mango/index.md:36`, `content/writeups/machines/openadmin/index.md:21`, `content/writeups/machines/ophiuchi/index.md:23`, `content/writeups/machines/orion/index.md:23`, `content/writeups/machines/ten/index.md:21`, `content/writeups/tryhackme/bolt/index.md:25`, `content/writeups/tryhackme/cyberheroes/index.md:20` |
-| Enumeration | RustScan | 9 | `content/writeups/machines/abducted/index.md:26`, `content/writeups/machines/bank/index.md:22`, `content/writeups/machines/beep/index.md:22`, `content/writeups/machines/blocky/index.md:22`, `content/writeups/machines/delivery/index.md:26`, `content/writeups/machines/doctor/index.md:26`, `content/writeups/machines/forlic/index.md:26`, `content/writeups/machines/friendzone/index.md:24`, `content/writeups/machines/mango/index.md:26` |
-| Enumeration | Gobuster | 2 | `content/writeups/machines/friendzone/index.md:189`, `content/writeups/machines/ten/index.md:37` |
-| Enumeration | feroxbuster | 1 | `content/writeups/machines/forlic/index.md:132` |
-| Enumeration | ffuf | 8 | `content/writeups/machines/bank/index.md:93`, `content/writeups/machines/blocky/index.md:100`, `content/writeups/machines/delivery/index.md:59`, `content/writeups/machines/doctor/index.md:60`, `content/writeups/machines/forlic/index.md:94`, `content/writeups/machines/ophiuchi/index.md:44`, `content/writeups/machines/orion/index.md:53`, `content/writeups/machines/ten/index.md:105` |
-| Enumeration | smbclient / smbmap | 3 | `content/writeups/machines/abducted/index.md:57`, `content/writeups/machines/forlic/index.md:79`, `content/writeups/machines/friendzone/index.md:128` |
-| Enumeration | DNS zone transfer | 2 | `content/writeups/machines/bank/index.md:71`, `content/writeups/machines/friendzone/index.md:67` |
-| Web | SQL injection | 2 | `content/writeups/machines/beep/index.md:126`, `content/writeups/machines/mango/index.md:71` |
-| Web | NoSQL injection | 1 | `content/writeups/machines/mango/index.md:71` |
-| Web | LFI / path traversal | 3 | `content/writeups/machines/beep/index.md:125`, `content/writeups/machines/friendzone/index.md:184`, `content/writeups/machines/ten/index.md:190` |
-| Web | SSTI | 1 | `content/writeups/machines/doctor/index.md:96` |
-| Web | Command injection | 2 | `content/writeups/machines/abducted/index.md:82`, `content/writeups/machines/openadmin/index.md:49` |
-| Web | File upload bypass | 2 | `content/writeups/machines/bank/index.md:137`, `content/writeups/machines/friendzone/index.md:116` |
-| Web | Deserialization | 2 | `content/writeups/machines/horizontall/index.md:174`, `content/writeups/machines/ophiuchi/index.md:56` |
-| Web | searchsploit / Exploit-DB | 3 | `content/writeups/machines/armageddon/index.md:50`, `content/writeups/machines/beep/index.md:115`, `content/writeups/machines/openadmin/index.md:46` |
-| Web | Metasploit | 2 | `content/writeups/machines/armageddon/index.md:57`, `content/writeups/tryhackme/bolt/index.md:62` |
-| Credentials | John the Ripper | 4 | `content/writeups/machines/armageddon/index.md:195`, `content/writeups/machines/forlic/index.md:361`, `content/writeups/machines/openadmin/index.md:195`, `content/writeups/machines/orion/index.md:327` |
-| Credentials | Hashcat | 1 | `content/writeups/machines/delivery/index.md:235` |
-| Credentials | SSH private key reuse | 1 | `content/writeups/machines/openadmin/index.md:195` |
-| Privilege escalation | sudo -l | 4 | `content/writeups/machines/armageddon/index.md:236`, `content/writeups/machines/blocky/index.md:180`, `content/writeups/machines/openadmin/index.md:232`, `content/writeups/machines/ophiuchi/index.md:239` |
-| Privilege escalation | SUID binaries | 4 | `content/writeups/machines/armageddon/index.md:303`, `content/writeups/machines/bank/index.md:185`, `content/writeups/machines/forlic/index.md:375`, `content/writeups/machines/mango/index.md:508` |
-| Privilege escalation | Cron jobs | 2 | `content/writeups/machines/armageddon/index.md:36`, `content/writeups/machines/friendzone/index.md:266` |
-| Privilege escalation | pspy | 1 | `content/writeups/machines/friendzone/index.md:260` |
-| Privilege escalation | LinPEAS | 1 | `content/writeups/machines/delivery/index.md:171` |
-| Privilege escalation | GTFOBins | 3 | `content/writeups/machines/armageddon/index.md:253`, `content/writeups/machines/mango/index.md:536`, `content/writeups/machines/openadmin/index.md:240` |
-| Privilege escalation | Docker / LXD group | 1 | `content/writeups/machines/mango/index.md:518` |
-| Pivoting | SSH port forwarding | 1 | `content/writeups/machines/openadmin/index.md:156` |
-| Pivoting | Chisel | 1 | `content/writeups/machines/horizontall/index.md:141` |
-
-Searched for, no hit: wfuzz, Nikto, enum4linux, SNMP enumeration, NFS shares, sqlmap, XXE, Burp Suite, Hydra, Linux capabilities, PATH hijacking, Kernel exploit.
+| Item or hit | Reason |
+|---|---|
+| Burp Suite | sea:458 is a tools-list mention; no step uses it |
+| Docker / LXD group | mango:518 is lxc-user-nic in a SUID listing, not LXD abuse |
+| Metasploit (HTB machines) | armageddon:57-62 and nineveh:413 are searchsploit result lines; kept only Bolt, where it is used |
+| SQL injection: beep:126, nineveh:113 | searchsploit result titles, not exploited |
+| SQL injection: mango:71 | the classic SQLi attempt failed; the post uses NoSQL injection (kept separately) |
+| LFI: magic:122 | heading says 'LFI-less' |
+| LFI: ten:190 | keyword match on a .user.txt path, not LFI |
+| LFI: jarvis:229 | CVE-2018-12613 named, but the foothold came through SQLi; not counted |
+| SUID: armageddon:303, pit:291 | a fix note and a dead end |
+| Cron: pit:306 | a SUID listing of /usr/bin/crontab, not a cron job |
+| File upload: friendzone:116, friendzone:395 | a decoy upload site and a tools-list line |
+| searchsploit: brainfuck:83, pit:187 | the vulnerability is named but no searchsploit/Exploit-DB step |
+| SSH keys: monitored:188 | a symlink to root's id_rsa is a different technique |
+| Summary and tools-list lines (all items) | replaced with the line where the command actually runs |
