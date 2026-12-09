@@ -22,6 +22,13 @@ export interface Screenshot {
   caption: string;
 }
 
+export interface Thumb {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
 export interface Project {
   name: string;
   repo: string | null; // "owner/name"
@@ -32,8 +39,12 @@ export interface Project {
   draft?: boolean;
   /** Site page for the project, if it has one. The card title links here. */
   page?: string;
-  /** One still image for the home card (a screenshot's src). No motion. */
-  thumb?: string;
+  /**
+   * One still image for the home card. No motion. Either the src of one of
+   * the project's screenshots, or, for a project without a page, its own
+   * cropped image (the full image sits next to it in public/).
+   */
+  thumb?: string | Thumb;
   /** Screenshots for the project page, in order. Files live in public/. */
   screenshots?: Screenshot[];
   /** Short factual points for the project page. */
@@ -135,6 +146,14 @@ export const projects: Project[] = [
     area: "IT",
     stack: ["Python"],
     featured: true,
+    // Cropped from reference/PayloadForge-help-clean.png (prompt line left out);
+    // full image: /projects/payloadforge/payloadforge-help.png
+    thumb: {
+      src: "/projects/payloadforge/payloadforge-help-thumb.png",
+      width: 1200,
+      height: 594,
+      alt: "PayloadForge help screen in a terminal: the PayloadForge ASCII logo, usage line and options for module (sqli, xss, cmdi), encoding, obfuscation, database, injection type, context and export format.",
+    },
   },
   {
     name: "Drupalgeddon2 lab (CVE-2018-7600)",
@@ -145,6 +164,14 @@ export const projects: Project[] = [
     stack: ["Python", "Docker"],
     featured: true,
     note: "Repo confirmed by the owner, 2026-12-09.",
+    // Cropped from reference/drupal-dashboard.png to the Drupal page only;
+    // full image: /projects/drupalgeddon2/drupal-lab.png
+    thumb: {
+      src: "/projects/drupalgeddon2/drupal-lab-thumb.png",
+      width: 960,
+      height: 416,
+      alt: "The lab's Drupal 7 site running: the default blue theme with the heading \"Welcome to Drupalgeddon2 Lab\", a search box and an \"Add content\" navigation link.",
+    },
   },
   {
     name: "AlertStack (SIEM)",

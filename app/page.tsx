@@ -206,10 +206,11 @@ export default function HomePage() {
 
 /** Still thumbnail on a home project card. Decorative: the card text says what it is. */
 function CardThumb({ project }: { project: Project }) {
-  const shot = project.screenshots?.find((s) => s.src === project.thumb);
+  const t = project.thumb;
+  const shot = typeof t === "string" ? project.screenshots?.find((s) => s.src === t) : t;
   if (!shot) return null;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- static screenshot; images are unoptimized site-wide
-    <img className="card-thumb" src={shot.src} width={shot.width} height={shot.height} alt="" loading="lazy" />
+    <img className="card-thumb" src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" />
   );
 }
