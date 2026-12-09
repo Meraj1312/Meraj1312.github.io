@@ -13,7 +13,7 @@ export default function ContactPage() {
   return (
     <div className="container console">
       <Panel id="contact" title="Contact" weight="primary" level={1}>
-        <ContactBlock showResume />
+        <ContactBlock showResume showYoutube />
       </Panel>
     </div>
   );

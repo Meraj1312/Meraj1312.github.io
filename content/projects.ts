@@ -45,6 +45,11 @@ export interface Project {
    * cropped image (the full image sits next to it in public/).
    */
   thumb?: string | Thumb;
+  /**
+   * Demo video, linked on /projects only (never on the home page).
+   * length is read from the video page; leave it out if unknown.
+   */
+  demo?: { url: string; length?: string };
   /** Screenshots for the project page, in order. Files live in public/. */
   screenshots?: Screenshot[];
   /** Short factual points for the project page. */
@@ -146,6 +151,7 @@ export const projects: Project[] = [
     area: "IT",
     stack: ["Python"],
     featured: true,
+    demo: { url: "https://youtu.be/DB3WFiqcHP8", length: "3:58" },
     // Cropped from reference/PayloadForge-help-clean.png (prompt line left out);
     // full image: /projects/payloadforge/payloadforge-help.png
     thumb: {
@@ -181,6 +187,7 @@ export const projects: Project[] = [
     area: "IT",
     stack: ["Python", "FastAPI"],
     featured: false,
+    demo: { url: "https://youtu.be/6HgafyO9dTg", length: "5:41" },
   },
   {
     name: "CPTS-Cheatsheet",

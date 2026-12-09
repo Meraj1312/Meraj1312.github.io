@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { LearningStrip } from "@/components/site/learning-strip";
 import { Panel } from "@/components/site/panel";
+import { ExternalLink } from "@/components/site/external-link";
 import { Todo } from "@/components/site/todo";
 import { type ProjectArea } from "@/content/projects";
 import { visibleProjects } from "@/lib/projects";
@@ -60,6 +61,13 @@ export default function ProjectsPage() {
                           <a href={`https://github.com/${p.repo}`} rel="noopener noreferrer">
                             github.com/{p.repo}
                           </a>
+                          {p.demo && (
+                            <>
+                              {" · "}
+                              <ExternalLink href={p.demo.url}>Demo video (YouTube)</ExternalLink>
+                              {p.demo.length && ` (${p.demo.length})`}
+                            </>
+                          )}
                         </p>
                       ) : (
                         <p className="row-meta">
