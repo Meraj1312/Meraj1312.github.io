@@ -20,6 +20,14 @@
  *     public/writeup-assets/<section>/<slug>/ keeping the same relative path,
  *     so the body does not change. The renderer rewrites the URL.
  *   - Existing destination files are never overwritten.
+ *
+ * Defaults used only where the CSV cell is blank (each one is printed, and
+ * marked with a YAML comment in the file so it can be checked):
+ *   - section/platform from the repo layout: a top-level .md is a Hack The
+ *     Box machine, a folder is a TryHackMe room.
+ *   - os/difficulty from the write-up's own header lines (e.g. "**OS:** Linux"
+ *     in the first 30 lines). Nmap "Service Info: OS:" lines are never used.
+ *   - title: the first H1 with a "HTB:" / "TryHackMe -" style prefix removed.
  */
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync, copyFileSync } from "node:fs";
@@ -132,24 +140,59 @@ function findPosts() {
 
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
-const report = { imported: [], unsorted: [], skippedExisting: [], missingImages: [] };
+const report = { imported: [], unsorted: [], skippedExisting: [], missingImages: [], derived: [] };
+
+function normOs(raw) {
+  const s = raw.toLowerCase();
+  if (s.includes("windows")) return "Windows";
+  if (/linux|ubuntu|debian|centos/.test(s)) return "Linux";
+  if (s.includes("freebsd")) return "FreeBSD";
+  return raw.trim();
+}
+const DIFFS = ["very easy", "easy", "medium", "hard", "insane"];
+
+/** Header facts the author wrote at the top of the post. Returns {os, difficulty} with line numbers (1-based, body). */
+function headerFacts(body) {
+  const lines = body.split("\n").slice(0, 30);
+  const out = {};
+  lines.forEach((l, i) => {
+    if (/service info/i.test(l)) return;
+    const os = /(?:^|[\s*|-])(?:\*\*)?(?:OS|Operating System)(?:\*\*)?\s*:\s*(?:\*\*)?\s*([A-Za-z][^*|\n]*)/.exec(l);
+    if (os && !out.os) out.os = { value: normOs(os[1]), raw: os[1].trim(), line: i + 1 };
+    const d = /(?:\*\*)?Difficulty(?:\*\*)?\s*:\s*(?:\*\*)?\s*([A-Za-z][A-Za-z ]*)/i.exec(l);
+    if (d && !out.difficulty) {
+      const v = d[1].trim().toLowerCase();
+      const hit = DIFFS.find((x) => v.startsWith(x));
+      if (hit) out.difficulty = { value: hit.replace(/\b\w/g, (c) => c.toUpperCase()), line: i + 1 };
+    }
+  });
+  return out;
+}
+const stripPrefix = (t) => t.replace(/^(HTB|Hack ?The ?Box|THM|TryHackMe)\s*[:\-–|]\s*/i, "").trim();
 
 for (const post of findPosts()) {
   const raw = readFileSync(post.file, "utf8");
   const { fm, body } = splitFrontmatter(raw);
   const row = byKey.get(post.key) ?? {};
-  const section = (row.section || "").toLowerCase();
+  const fromLayout = post.baseDir === SRC ? { section: "machine", platform: "Hack The Box" } : { section: "thm", platform: "TryHackMe" };
+  const section = (row.section || fromLayout.section).toLowerCase();
+  const facts = headerFacts(body);
+  const notes = [];
+  if (!row.section) notes.push(`section=${fromLayout.section} (repo layout)`);
+  if (!row.platform) notes.push(`platform=${fromLayout.platform} (repo layout)`);
+  if (!row.os && facts.os) notes.push(`os=${facts.os.value} (header line ${facts.os.line}: "${facts.os.raw}")`);
+  if (!row.difficulty && facts.difficulty) notes.push(`difficulty=${facts.difficulty.value} (header line ${facts.difficulty.line})`);
   const sectionDir = SECTION_DIRS[section] ?? "_unsorted";
   const slug = slugify(post.key);
   const h1 = /^#\s+(.+?)\s*#*\s*$/m.exec(body)?.[1];
 
   const meta = {
-    title: h1 ?? post.key,
+    title: h1 ? stripPrefix(h1) : post.key,
     section: SECTION_DIRS[section] ? section : undefined,
     published: /^confirmed/i.test(row.retired_status ?? "") ? true : false,
-    platform: row.platform || undefined,
-    os: row.os || undefined,
-    difficulty: row.difficulty || undefined,
+    platform: row.platform || fromLayout.platform,
+    os: row.os || facts.os?.value,
+    difficulty: row.difficulty || facts.difficulty?.value,
     date: row.date || undefined,
     summary: row.summary || undefined,
     tags: row.tags ? row.tags.split(/[;,]/).map((t) => t.trim()).filter(Boolean) : undefined,
@@ -164,7 +207,7 @@ for (const post of findPosts()) {
 
   // Relative images in markdown or HTML.
   const assets = new Set();
-  for (const m of body.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)>?(?:\s+"[^"]*")?\s*\)|<img[^>]+src=["']([^"']+)["']/g)) {
+  for (const m of body.matchAll(/!\[[^\]]*\]\(\s*<?((?:[^()\s>]|\([^()\s]*\))+)>?(?:\s+"[^"]*")?\s*\)|<img[^>]+src=["']([^"']+)["']/g)) {
     const ref = decodeURI(m[1] ?? m[2]);
     if (/^(https?:|data:|\/)/i.test(ref)) continue;
     assets.add(ref);
@@ -172,7 +215,8 @@ for (const post of findPosts()) {
 
   if (WRITE) {
     mkdirSync(destDir, { recursive: true });
-    writeFileSync(dest, buildFrontmatter(meta, fm) + body);
+    const fmText = buildFrontmatter(meta, fm).replace(/\n---\n$/, notes.length ? `\n# Not from the CSV, check: ${notes.join("; ")}\n---\n` : "\n---\n");
+    writeFileSync(dest, fmText + body);
   }
   for (const ref of assets) {
     const from = resolve(post.baseDir, ref);
@@ -186,6 +230,7 @@ for (const post of findPosts()) {
       if (!existsSync(to)) copyFileSync(from, to);
     }
   }
+  if (notes.length) report.derived.push(`${relative(SRC, post.file)}: ${notes.join("; ")}`);
   (sectionDir === "_unsorted" ? report.unsorted : report.imported).push(
     `${relative(SRC, post.file)} -> ${relative(ROOT, dest)}${meta.published ? "" : "  (published: false)"}${assets.size ? `  [${assets.size} image(s)]` : ""}`,
   );
@@ -204,5 +249,9 @@ if (report.skippedExisting.length) {
 if (report.missingImages.length) {
   console.log(`\nImages referenced but not found in the clone (${report.missingImages.length}):`);
   report.missingImages.forEach((l) => console.log("  " + l));
+}
+if (report.derived.length) {
+  console.log(`\nValues not from the CSV (${report.derived.length} post(s)); please check:`);
+  report.derived.forEach((l) => console.log("  " + l));
 }
 if (!WRITE) console.log("\nRe-run with --write to apply.");

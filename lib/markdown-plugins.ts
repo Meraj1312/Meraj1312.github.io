@@ -65,7 +65,9 @@ export function rehypeDropTitleH1(options: { title: string }) {
     const kids = tree.children ?? [];
     const i = kids.findIndex((n) => n.type === "element");
     const h = kids[i];
-    if (h && h.tagName === "h1" && norm(textOf(h)) === norm(options.title)) {
+    // The leading H1 repeats the page title, sometimes with a platform prefix
+    // ("HTB: Abducted"). Drop it when it ends with the title.
+    if (h && h.tagName === "h1" && norm(textOf(h)).endsWith(norm(options.title))) {
       kids.splice(i, 1);
     }
   };
