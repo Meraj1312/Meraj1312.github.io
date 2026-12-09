@@ -1,6 +1,5 @@
 import { Fragment } from "react";
 
-import { ArchRun } from "@/components/site/arch-run";
 import { alertstackArchitecture as A } from "@/content/artifacts";
 
 type Node = (typeof A.stages)[number]["nodes"][number] & { tag?: string; domain?: "ot" | "it" };
@@ -18,26 +17,9 @@ function Box({ node }: { node: Node }) {
   );
 }
 
-/*
- * A connector between two boxes. `step` sets when its dot travels, so the dots
- * run in data-flow order: Kali → Conpot → Suricata and Zeek → readers →
- * FastAPI → normalize → correlate → SQLite → Grafana. Static by default.
- */
-function Down({ step }: { step: number }) {
-  return (
-    <div className="arch-arrow" aria-hidden="true" style={{ "--step": step } as React.CSSProperties}>
-      <span className="arch-dot" />
-    </div>
-  );
-}
-
-function Across({ step }: { step: number }) {
-  return (
-    <div className="arch-link" aria-hidden="true" style={{ "--step": step } as React.CSSProperties}>
-      <span className="arch-dot" />
-    </div>
-  );
-}
+/** Static connectors: a drawn line with an arrowhead. Down = vertical; Across = between stages. */
+const Down = () => <div className="arch-arrow" aria-hidden="true" />;
+const Across = () => <div className="arch-link" aria-hidden="true" />;
 
 /** AlertStack OT architecture, redrawn in the site palette from the owner's diagram. */
 export function AlertStackArchitecture() {
@@ -51,7 +33,7 @@ export function AlertStackArchitecture() {
       body: (
         <div className="arch-flow">
           <Box node={t[0]} />
-          <Down step={0} />
+          <Down />
           <Box node={t[1]} />
           {"footnote" in traffic && traffic.footnote && <p className="arch-foot">{traffic.footnote}</p>}
         </div>
@@ -64,20 +46,20 @@ export function AlertStackArchitecture() {
           <div className="arch-pair">
             <div>
               <Box node={d[0]} />
-              <Down step={2} />
+              <Down />
               <Box node={d[1]} />
             </div>
             <div>
               <Box node={d[2]} />
-              <Down step={2} />
+              <Down />
               <Box node={d[3]} />
             </div>
           </div>
-          <Down step={3} />
+          <Down />
           <Box node={d[4]} />
-          <Down step={4} />
+          <Down />
           <Box node={d[5]} />
-          <Down step={5} />
+          <Down />
           <Box node={d[6]} />
         </div>
       ),
@@ -87,17 +69,17 @@ export function AlertStackArchitecture() {
       body: (
         <div className="arch-flow">
           <Box node={v[0]} />
-          <Down step={7} />
+          <Down />
           <Box node={v[1]} />
         </div>
       ),
     },
   ];
   return (
-    <ArchRun label="AlertStack OT architecture in three stages">
+    <div className="arch" role="group" aria-label="AlertStack OT architecture in three stages">
       {stages.map(({ stage, body }, i) => (
         <Fragment key={stage.n}>
-          {i > 0 && <Across step={i === 1 ? 1 : 6} />}
+          {i > 0 && <Across />}
           <section className="arch-stage" aria-labelledby={`stage-${stage.n}`}>
             <p className="arch-step">
               {stage.n} {stage.name}
@@ -108,6 +90,6 @@ export function AlertStackArchitecture() {
           </section>
         </Fragment>
       ))}
-    </ArchRun>
+    </div>
   );
 }

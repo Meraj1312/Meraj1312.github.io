@@ -875,28 +875,6 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
     border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid var(--faint); border-right: 0;
   }
 }
-/* One-shot data-flow dots. Hidden unless JS adds .run when the diagram scrolls
-   into view; each connector's --step sets its turn. The only auto-moving thing
-   on the site; off under prefers-reduced-motion (see the reset near the top). */
-.arch-dot {
-  position: absolute; left: calc(50% - 3px); top: 0; width: 7px; height: 7px; margin-left: -0.5px;
-  border-radius: 50%; background: var(--ot); opacity: 0; pointer-events: none;
-}
-.arch.run .arch-dot { animation: arch-dot-v 0.7s ease-in-out calc(var(--step) * 0.5s) 1 both; }
-@keyframes arch-dot-v {
-  0% { opacity: 0; transform: translateY(0); }
-  20%, 80% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(14px); }
-}
-@media (min-width: 64rem) {
-  .arch-link .arch-dot { left: 0; top: calc(50% - 3.5px); margin-left: 0; }
-  .arch.run .arch-link .arch-dot { animation-name: arch-dot-h; }
-  @keyframes arch-dot-h {
-    0% { opacity: 0; transform: translateX(0); }
-    20%, 80% { opacity: 1; }
-    100% { opacity: 0; transform: translateX(22px); }
-  }
-}
 .arch-foot { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--muted); }
 .shot { width: 100%; height: auto; border: 1px solid var(--border); display: block; }
 
