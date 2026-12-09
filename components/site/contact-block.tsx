@@ -1,4 +1,5 @@
 import { profile } from "@/content/profile";
+import { DEV } from "@/lib/env";
 import { Todo } from "./todo";
 
 export function ContactBlock({ showResume = false }: { showResume?: boolean }) {
@@ -24,11 +25,15 @@ export function ContactBlock({ showResume = false }: { showResume?: boolean }) {
             {profile.githubLabel}
           </a>
         </dd>
-        {showResume && (
+        {showResume && (profile.resumeUrl || DEV) && (
           <>
             <dt>Résumé</dt>
             <dd>
-              {profile.resumeUrl ? <a href={profile.resumeUrl}>Download (PDF)</a> : <Todo>résumé link or PDF</Todo>}
+              {profile.resumeUrl ? (
+                <a href={profile.resumeUrl}>Résumé (PDF)</a>
+              ) : (
+                <Todo>résumé link: on hold, see the summary</Todo>
+              )}
             </dd>
           </>
         )}

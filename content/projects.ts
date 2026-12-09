@@ -63,7 +63,7 @@ export const projects: Project[] = [
     area: "IT",
     stack: ["Python", "Docker"],
     featured: true,
-    note: "Repo name taken from the July 2026 export in out/. Existence not re-checked.",
+    note: "Repo confirmed by the owner, 2026-12-09.",
   },
   {
     name: "GRFICSv3",

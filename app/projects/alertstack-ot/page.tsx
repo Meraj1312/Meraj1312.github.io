@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { AlertStackArchitecture } from "@/components/site/alertstack-architecture";
 import { Panel } from "@/components/site/panel";
 import { alertstackArchitecture as A } from "@/content/artifacts";
 import { projects } from "@/content/projects";
@@ -13,31 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/projects/alertstack-ot" },
 };
 
-type Node = (typeof A.stages)[number]["nodes"][number] & { tag?: string; domain?: "ot" | "it" };
-
-function Box({ node }: { node: Node }) {
-  const cls = ["arch-node", node.domain ? `domain-${node.domain}` : ""].join(" ");
-  return (
-    <div className={cls}>
-      <p className="arch-name">
-        {node.name}
-        {node.domain && <span className="domain-chip">{node.domain.toUpperCase()}</span>}
-      </p>
-      <p className="arch-detail">{node.detail}</p>
-      {node.tag && <p className="arch-tag">{node.tag}</p>}
-    </div>
-  );
-}
-
-const Down = () => (
-  <div className="arch-arrow" aria-hidden="true">
-    ↓
-  </div>
-);
-
 export default function AlertStackPage() {
-  const [traffic, detection, visibility] = A.stages;
-  const d = detection.nodes as Node[];
   return (
     <div className="container console">
       <p className="breadcrumb-line">
@@ -60,49 +37,7 @@ export default function AlertStackPage() {
       </Panel>
 
       <Panel id="architecture" title="Architecture" aside="Redrawn from my diagram">
-        <div className="arch" role="group" aria-label="AlertStack OT architecture in three stages">
-          {[traffic, detection, visibility].map((stage) => (
-            <section key={stage.n} className="arch-stage" aria-labelledby={`stage-${stage.n}`}>
-              <p className="arch-step">
-                {stage.n} {stage.name}
-              </p>
-              <h3 id={`stage-${stage.n}`}>{stage.heading}</h3>
-              <p className="arch-note">{stage.note}</p>
-              {stage === detection ? (
-                <div className="arch-flow">
-                  <div className="arch-pair">
-                    <div>
-                      <Box node={d[0]} />
-                      <Down />
-                      <Box node={d[1]} />
-                    </div>
-                    <div>
-                      <Box node={d[2]} />
-                      <Down />
-                      <Box node={d[3]} />
-                    </div>
-                  </div>
-                  <Down />
-                  <Box node={d[4]} />
-                  <Down />
-                  <Box node={d[5]} />
-                  <Down />
-                  <Box node={d[6]} />
-                </div>
-              ) : (
-                <div className="arch-flow">
-                  {(stage.nodes as Node[]).map((n, i) => (
-                    <div key={n.name}>
-                      {i > 0 && <Down />}
-                      <Box node={n} />
-                    </div>
-                  ))}
-                  {"footnote" in stage && stage.footnote && <p className="arch-foot">{stage.footnote}</p>}
-                </div>
-              )}
-            </section>
-          ))}
-        </div>
+        <AlertStackArchitecture />
         <p className="caption">Telemetry flows left to right: lab traffic → sensors → API → storage → dashboard. {A.stack.join(" · ")}.</p>
       </Panel>
 

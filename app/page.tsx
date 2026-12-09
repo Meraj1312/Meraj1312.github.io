@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { Panel, SourceLink } from "@/components/site/panel";
+import { AlertStackArchitecture } from "@/components/site/alertstack-architecture";
+import { Panel } from "@/components/site/panel";
 import { ContactBlock } from "@/components/site/contact-block";
 import { SkillList } from "@/components/site/skill-list";
 import { Todo } from "@/components/site/todo";
-import { factoryArchitecture, type ArtifactSource } from "@/content/artifacts";
+import { modbusFunctionCodes } from "@/content/artifacts";
 import { profile } from "@/content/profile";
 import { featuredProjects } from "@/lib/projects";
-import { listJoin, otProtocols, otTools, skillGroups, skillLabel } from "@/lib/skills";
+import { listJoin, otProtocols, skillGroups } from "@/lib/skills";
 import { DEV } from "@/lib/env";
 import {
   SECTIONS,
   domainOf,
   getPublishedWriteups,
   getUnpublishedWriteups,
-  isPublished,
   type WriteupMeta,
 } from "@/lib/content";
 
@@ -23,23 +23,14 @@ const JOURNAL_SIZE = 5;
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
-/**
- * Home links only to published write-ups. A panel whose content comes from an
- * unpublished write-up is rendered in development only, marked "dev only",
- * and omitted from production builds.
- */
-function gate(source: ArtifactSource): { show: boolean; reason?: string } {
-  if (isPublished(source.section, source.slug)) return { show: true };
-  return DEV ? { show: true, reason: `${source.title} is unpublished` } : { show: false };
-}
-
+/** Home links only to published write-ups; dev fills the list with unpublished ones, marked. */
 function journalEntries(): { w: WriteupMeta; devOnly: boolean }[] {
-  const published = getPublishedWriteups().map((w) => ({ w, devOnly: false }));
+  // OT write-ups first (the site's focus), then the rest in the usual order.
+  const otFirst = (list: WriteupMeta[]) =>
+    [...list].sort((a, b) => Number(domainOf(b) === "ot") - Number(domainOf(a) === "ot"));
+  const published = otFirst(getPublishedWriteups()).map((w) => ({ w, devOnly: false }));
   if (!DEV || published.length >= JOURNAL_SIZE) return published.slice(0, JOURNAL_SIZE);
-  // Dev placeholders: OT posts first, so the panel previews what the home is for.
-  const fill = getUnpublishedWriteups()
-    .sort((a, b) => Number(domainOf(b) === "ot") - Number(domainOf(a) === "ot"))
-    .map((w) => ({ w, devOnly: true }));
+  const fill = otFirst(getUnpublishedWriteups()).map((w) => ({ w, devOnly: true }));
   return [...published, ...fill].slice(0, JOURNAL_SIZE);
 }
 
@@ -50,7 +41,6 @@ export default function HomePage() {
   const groups = skillGroups();
   const doneProtocols = listJoin(otProtocols({ includeLearning: false }).map((s) => s.name));
   const journal = journalEntries();
-  const arch = gate(factoryArchitecture.source);
 
   return (
     <div className="container console">
@@ -58,10 +48,10 @@ export default function HomePage() {
         {profile.name}, {profile.title}
       </h1>
 
-      <div className="console-row">
+      <div className="console-row wide-narrow">
         <Panel id="note" title="Operator note" weight="primary">
-          <div className={arch.show ? "note" : "note note-wide"}>
           <div className="intro">
+            <p>{profile.otSentence}</p>
             <p>
               I work on industrial control system security. I build monitoring and training tools
               for OT networks and work through ICS challenges on {doneProtocols}.
@@ -70,22 +60,6 @@ export default function HomePage() {
               On the IT side I attack Active Directory, Windows, Linux and web targets on Hack The
               Box and TryHackMe, and write them up.
             </p>
-            <p>
-              <Todo>your OT sentence, cleaned up (shown to you before it goes in)</Todo>
-            </p>
-          </div>
-          {!arch.show && (
-            <dl className="glance" aria-label="At a glance">
-              <dt className="domain-ot domain-label">OT protocols</dt>
-              <dd>
-                <SkillList items={otProtocols({ includeLearning: true })} />
-              </dd>
-              <dt>Tools</dt>
-              <dd>{otTools().map(skillLabel).join(" · ")}</dd>
-              <dt>Practice</dt>
-              <dd>Hack The Box · TryHackMe</dd>
-            </dl>
-          )}
           </div>
           <p className="note-links">
             <Link href="/contact">Contact</Link> · <Link href="/writeups">Write-ups</Link> ·{" "}
@@ -93,40 +67,50 @@ export default function HomePage() {
           </p>
         </Panel>
 
-        {arch.show && (
-          <Panel
-            id="process"
-            title="Process view"
-            weight="primary"
-            aside={`From ${factoryArchitecture.source.title}`}
-            devOnlyReason={arch.reason}
-            className="domain-ot"
-          >
-            <div className="flow" role="img" aria-label={factoryArchitecture.ariaLabel}>
-              {factoryArchitecture.nodes.map((n, i) => (
-                <FlowStep
-                  key={n.name}
-                  node={n}
-                  link={factoryArchitecture.links[i]}
-                  last={i === factoryArchitecture.nodes.length - 1}
-                  status={factoryArchitecture.targetStatus}
-                />
+        <Panel id="function-codes" title="Modbus write function codes" className="domain-ot">
+          <table className="data fc-table">
+            <caption className="sr-only">Modbus function codes AlertStack OT watches</caption>
+            <thead>
+              <tr>
+                <th className="num" scope="col">FC</th>
+                <th scope="col">Operation</th>
+              </tr>
+            </thead>
+            <tbody>
+              {modbusFunctionCodes.write.map((c) => (
+                <tr key={c.fc}>
+                  <td className="num">{c.fc}</td>
+                  <td>{c.name}</td>
+                </tr>
               ))}
-            </div>
-            <p className="flow-notes">
-              {factoryArchitecture.notes.map((t) => (
-                <span key={t} style={{ display: "block" }}>
-                  {t}
-                </span>
+              <tr className="fc-split">
+                <th scope="rowgroup" colSpan={2}>
+                  Also flagged by my Suricata rules
+                </th>
+              </tr>
+              {modbusFunctionCodes.rules.map((c) => (
+                <tr key={c.fc}>
+                  <td className="num">{c.fc}</td>
+                  <td>{c.name}</td>
+                </tr>
               ))}
-            </p>
-            <p className="caption">
-              Architecture of the HTB challenge <SourceLink source={factoryArchitecture.source} />,
-              redrawn from my write-up.
-            </p>
-          </Panel>
-        )}
+            </tbody>
+          </table>
+          <p className="caption">
+            The write codes <Link href="/projects/alertstack-ot">AlertStack OT</Link> normalizes from
+            Suricata and Zeek.
+          </p>
+        </Panel>
       </div>
+
+      <Panel
+        id="architecture"
+        title="AlertStack OT architecture"
+        aside={<Link href="/projects/alertstack-ot">Project page</Link>}
+        className="domain-ot"
+      >
+        <AlertStackArchitecture />
+      </Panel>
 
       <Panel id="units" title="Projects" aside={<Link href="/projects">All projects</Link>}>
         <ul className="units">
@@ -209,31 +193,8 @@ export default function HomePage() {
       </div>
 
       <Panel id="contact" title="Contact">
-        <ContactBlock />
+        <ContactBlock showResume />
       </Panel>
     </div>
-  );
-}
-
-function FlowStep({
-  node,
-  link,
-  last,
-  status,
-}: {
-  node: { name: string; note: string };
-  link?: string;
-  last: boolean;
-  status: string;
-}) {
-  return (
-    <>
-      <div className={last ? "flow-node target alarm" : "flow-node"}>
-        <b>{node.name}</b>
-        <span>{node.note}</span>
-        {last && <span className="status">Status: {status}</span>}
-      </div>
-      {!last && link && <div className={link === "TCP" ? "flow-link" : "flow-link serial"}>{link}</div>}
-    </>
   );
 }

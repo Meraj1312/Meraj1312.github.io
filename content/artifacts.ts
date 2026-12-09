@@ -121,3 +121,25 @@ export const alertstackArchitecture = {
     alt: "Grafana dashboard with four panels: Total OT Events (4), Events by Sensor (zeek and suricata, 2 each), Modbus Write Activity Over Time, and OT Risk Severity Distribution (all low).",
   },
 };
+
+/*
+ * Modbus function codes on the home page. Sources:
+ * - Write codes 5, 6, 15, 16, 22: AlertStack OT README, "Supported Modbus
+ *   write function codes" table (github.com/Meraj1312/alertstack-ot).
+ * - FC 8 and FC 43: the résumé, "custom Suricata detection rules for Modbus
+ *   diagnostics (FC 8), Modbus device identification (FC 43)".
+ * Operation names are the standard Modbus names, as the README uses them.
+ */
+export const modbusFunctionCodes = {
+  write: [
+    { fc: 5, name: "Write Single Coil" },
+    { fc: 6, name: "Write Single Register" },
+    { fc: 15, name: "Write Multiple Coils" },
+    { fc: 16, name: "Write Multiple Registers" },
+    { fc: 22, name: "Mask Write Register" },
+  ],
+  rules: [
+    { fc: 8, name: "Diagnostics" },
+    { fc: 43, name: "Device identification" },
+  ],
+};

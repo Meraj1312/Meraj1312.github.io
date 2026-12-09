@@ -864,3 +864,9 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
 .arch-arrow { text-align: center; color: var(--faint); line-height: 1.6; }
 .arch-foot { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--muted); }
 .shot { width: 100%; height: auto; border: 1px solid var(--border); display: block; }
+
+/* Home: Modbus function codes */
+.fc-table .fc-split th {
+  text-align: left; font-weight: 600; font-size: 0.8125rem; color: var(--muted);
+  padding-top: 0.875rem; border-bottom: 1px solid var(--rule);
+}
