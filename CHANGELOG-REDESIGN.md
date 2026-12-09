@@ -111,3 +111,12 @@ Decision: Prototype A (operator console) for home and index pages; C's single co
 - next.config.mjs: permanent redirects from the old /repos/* and /app/repos URLs. The 12 ICS paths map to their new posts; /favicon.ico points to /icon.svg.
 - sitemap.ts (published posts only), robots.ts, opengraph-image and twitter-image (next/og, built at build time), app/icon.svg.
 - Panel takes `level={1}` when it is the page's main heading.
+
+## Phase 2, part 4: data files and palette candidates (2026-12-09)
+
+- `content/skills.ts` and `content/projects.ts` are the only places skill and project names live. Helpers are in `lib/skills.ts` and `lib/projects.ts`. Readers: app/page.tsx, app/projects/page.tsx, app/layout.tsx (meta description), app/opengraph-image.tsx, app/twitter-image.tsx.
+- DNP3 added as `learning` (GRFICSv3 lab); it renders as "DNP3 (learning)" everywhere. Empty skill groups (Linux, Detection) are hidden.
+- Projects gain `draft`. GRFICSv3, AlertStack, the web pentesting lab and the CPTS cheatsheet are drafts until their descriptions exist. PayloadForge has its description and repo.
+- Operator note side block: Protocols and Tools (both from skills.ts) plus Practice; the redundant Focus line is gone.
+- LINUX-EVIDENCE.md: keyword evidence for a future Linux group, from the Write-Ups clone. For review; not live.
+- TEMPORARY: three palette candidates in globals.css, previewed with `?palette=a|b|c` (switch in the theme script). Remove the losers once one is picked.

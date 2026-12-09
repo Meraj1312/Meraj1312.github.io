@@ -71,6 +71,67 @@
   --code-token-changed: #e2b57a;
 }
 
+/* =========================================================
+   TEMPORARY palette candidates, previewed with ?palette=a|b|c.
+   Remove the two losers once one is picked. All text >= 4.5:1
+   on canvas, panel and well (checked).
+   ========================================================= */
+
+/* (a) Cool slate HMI grey, stronger panel/page separation */
+:root[data-palette="a"] {
+  color-scheme: light;
+  --bg: #c3cad2;
+  --panel: #eef1f4;
+  --surface: #f7f9fa;
+  --border: #8e99a5;
+  --rule: #d2d8de;
+  --text: #11161c;     /* 11.6 / 17.0 / 18.1 */
+  --muted: #39424c;    /* 6.5 / 9.6 / 10.2 */
+  --faint: #46505b;    /* 5.0 / 7.4 / 7.8 */
+  --accent: #6b4500;   /* 5.4 / 8.0 / 8.5 */
+}
+
+/* (b) Dark control room: near-black slate, lighter panels, amber for links and alarms */
+:root[data-palette="b"] {
+  color-scheme: dark;
+  --bg: #0d1013;
+  --panel: #171b20;
+  --surface: #111418;
+  --border: #2d343c;
+  --rule: #232930;
+  --text: #dde2e7;     /* 15.4 / 13.9 / 14.9 */
+  --muted: #a2abb4;    /* 8.6 / 7.8 / 8.3 */
+  --faint: #8c959e;    /* 6.3 / 5.7 / 6.1 */
+  --accent: #e8a23a;   /* 9.0 / 8.1 / 8.7 */
+  --code-foreground: #dde2e7;
+  --code-token-comment: #8c959e;
+  --code-token-keyword: #d99aa9;
+  --code-token-string: #a9c79a;
+  --code-token-constant: #e2b57a;
+  --code-token-function: #9dbcdd;
+  --code-token-parameter: #dde2e7;
+  --code-token-punctuation: #a2abb4;
+  --code-token-string-expression: #a9c79a;
+  --code-token-link: #9dbcdd;
+  --code-token-inserted: #a9c79a;
+  --code-token-deleted: #d99aa9;
+  --code-token-changed: #e2b57a;
+}
+
+/* (c) Light and clean: near-white, strong dark text, one steel-blue accent */
+:root[data-palette="c"] {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --panel: #ffffff;
+  --surface: #f0f2f5;
+  --border: #d0d6dd;
+  --rule: #e4e8ec;
+  --text: #0e141b;     /* 17.6 / 18.6 / 16.6 */
+  --muted: #434d58;    /* 8.0 / 8.5 / 7.6 */
+  --faint: #57616c;    /* 6.0 / 6.3 / 5.6 */
+  --accent: #1d5a94;   /* 6.9 / 7.3 / 6.5 */
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-panel: var(--panel);
