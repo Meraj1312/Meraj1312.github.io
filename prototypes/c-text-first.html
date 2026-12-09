@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prototype C: text first · Mohammad Meraj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/*
+  Concept: a plain personal page. One serif column, about 62 characters
+  wide, the way a good engineering blog reads. No boxes, no grid. Links do
+  the navigation. One real artifact is shown inline: the Breach attack chain,
+  as it would appear in a write-up summary.
+*/
+:root{--bg:#fbfaf7;--text:#1c1d1f;--muted:#5c5b57;--faint:#75736e;--line:#dedad2;--accent:#94600f;--surface:#f2f0eb;
+  --serif:"Source Serif 4",Georgia,serif;--sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+@media (prefers-color-scheme: dark){:root{--bg:#131517;--text:#e4e2dd;--muted:#9c9a94;--faint:#8a8882;--line:#2b2f35;--accent:#e2a54a;--surface:#1a1d21}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);font:19px/1.65 var(--serif);font-optical-sizing:auto}
+body{padding:56px 22px 96px}
+.page{max-width:36rem;margin:0 auto}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+nav{font-family:var(--sans);font-size:15px;display:flex;gap:18px;flex-wrap:wrap;margin-bottom:56px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--text);text-decoration:underline}
+nav .home{color:var(--text);font-weight:600;margin-right:auto}
+h1{font-family:var(--sans);font-size:30px;font-weight:600;line-height:1.2;letter-spacing:-.01em}
+.title{font-size:21px;margin-top:6px}
+.creds{font-family:var(--sans);font-size:14.5px;color:var(--muted);margin-top:6px}
+p+p{margin-top:.9em}
+.lead{margin-top:28px}
+h2{font-family:var(--sans);font-size:16px;font-weight:600;margin-top:52px;margin-bottom:12px}
+ul.plain{list-style:none}
+ul.plain>li{padding:8px 0;border-top:1px solid var(--line)}
+ul.plain>li:first-child{border-top:0;padding-top:0}
+.meta{font-family:var(--sans);font-size:14px;color:var(--muted)}
+code{font-family:var(--mono);font-size:.82em;background:var(--surface);padding:.08em .3em;border-radius:3px}
+/* Excerpt: the Breach chain */
+figure{margin-top:14px;border-left:2px solid var(--line);padding-left:18px}
+figure ol{padding-left:1.3em;font-size:17px;line-height:1.55}
+figure li+li{margin-top:4px}
+figure li::marker{font-family:var(--sans);font-size:14px;color:var(--faint)}
+figcaption{font-family:var(--sans);font-size:14px;color:var(--muted);margin-bottom:8px}
+.todo{font-family:var(--mono);font-size:13px;color:var(--accent);border:1px dashed var(--accent);padding:0 4px}
+footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--sans);font-size:13.5px;color:var(--muted)}
+@media(max-width:480px){html{font-size:17.5px}body{padding:28px 18px 72px}nav{margin-bottom:36px}h1{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav aria-label="Main">
+    <a class="home" href="#">Mohammad Meraj</a>
+    <a href="#">Write-ups</a><a href="#">Projects</a><a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <h1>Mohammad Meraj</h1>
+    <p class="title">OT security, with offensive IT skills.</p>
+    <p class="creds">Security+ · TryHackMe top 2% · HTB since April 2026</p>
+
+    <div class="lead">
+      <p>I work on industrial control system security. I build monitoring and training tools for OT networks, and I work through ICS challenges on Modbus, S7comm, OPC UA and BACnet.</p>
+      <p>On the IT side I attack Active Directory, Windows, Linux and web targets on Hack The Box and TryHackMe, and write them up.</p>
+      <p>I'm looking for entry-level OT/ICS security roles, and IT penetration testing roles where OT is part of the work. <a href="#contact">Email me.</a></p>
+    </div>
+
+    <h2>Projects</h2>
+    <ul class="plain">
+      <li><a href="#">AlertStack OT</a>: OT/ICS security monitoring and detection platform. <span class="meta">Python</span></li>
+      <li><a href="#">LadderLogicLearningLab</a>: a browser-based PLC ladder logic lab with a deterministic simulator, challenges and a water tank simulation. <span class="meta">JavaScript</span></li>
+      <li>PayloadForge: <span class="todo">TODO</span></li>
+      <li><a href="#">Drupalgeddon2 lab</a>: a Docker environment for reproducing CVE-2018-7600 on Drupal 7.56.</li>
+    </ul>
+    <p class="meta" style="margin-top:10px"><a href="#">All projects</a></p>
+
+    <h2>Recent write-ups</h2>
+    <ul class="plain">
+      <li><a href="#">Flow Override</a> <span class="meta">· HTB challenge · Medium</span><br>Disrupting water treatment equipment by writing to a Siemens PLC over S7comm.</li>
+      <li><a href="#">Dressrosa Reactor</a> <span class="meta">· HTB challenge · Medium</span><br>Taking over a reactor's OPC UA PLC interface.</li>
+      <li><a href="#">Breach</a> <span class="meta">· HTB machine · Windows · Medium</span>
+        <figure>
+          <figcaption>The attack chain, from the write-up:</figcaption>
+          <ol>
+            <li>Guest-writable SMB share takes NTLM lure files</li>
+            <li>Responder captures a NetNTLMv2 hash; it cracks</li>
+            <li>BloodHound shows <code>svc_mssql</code> is Kerberoastable</li>
+            <li>Its TGS cracks, giving the service account's NT hash</li>
+            <li>Silver ticket as <code>Administrator</code> to MSSQL: <code>sysadmin</code></li>
+            <li><code>xp_cmdshell</code> runs commands as <code>svc_mssql</code></li>
+            <li><code>SeImpersonatePrivilege</code> + GodPotato: <code>NT AUTHORITY\SYSTEM</code></li>
+          </ol>
+        </figure>
+      </li>
+    </ul>
+    <p class="meta" style="margin-top:10px"><a href="#">All write-ups</a></p>
+
+    <h2>What I work with</h2>
+    <p><span class="meta">OT.</span> Modbus (pymodbus), S7comm (snap7), OPC UA, BACnet, PLC ladder logic, ICS traffic in Wireshark.</p>
+    <p><span class="meta">AD and Windows.</span> NetExec, Impacket, Responder, BloodHound, Kerberoasting, silver tickets.</p>
+    <p><span class="meta">Detection.</span> <span class="todo">TODO</span></p>
+
+    <h2 id="contact">Contact</h2>
+    <p><a href="mailto:meraj13studies@gmail.com">meraj13studies@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/mohammad-meraj-9b5952425">LinkedIn</a> · <a href="https://github.com/Meraj1312">GitHub</a> · Résumé <span class="todo">TODO</span></p>
+  </main>
+
+  <footer>Prototype C · text first · static mock</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Prototype A: HMI panel · Mohammad Meraj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+  Concept: an ISA-101 "high-performance HMI" overview screen.
+  Grey surfaces, dark-grey text, no decoration. Colour is reserved for
+  state that needs attention, the way an operator screen reserves it for
+  alarms. Here the only "active" state is availability, in amber.
+*/
+:root{
+  --bg:#d9d9d6; --panel:#e8e8e5; --well:#f2f2ef; --line:#b9b9b4; --line-strong:#8e8e88;
+  --text:#1f2022; --muted:#55565a; --accent:#8a5a0b; --accent-bg:#f3e3c4; --ok:#2f5d3a;
+  --mono:"IBM Plex Mono",ui-monospace,monospace; --sans:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#1e1f21; --panel:#26282b; --well:#2e3034; --line:#3a3d42; --line-strong:#55595f;
+    --text:#e2e1dd; --muted:#a3a29c; --accent:#e2a54a; --accent-bg:#3a2e1b; --ok:#8fbf98; }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);font:15px/1.45 var(--sans)}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px}
+a:hover{text-decoration-color:var(--text)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono)}
+.screen{max-width:1280px;margin:0 auto;padding:12px}
+
+/* Title bar, like the header strip of an HMI screen */
+.titlebar{display:grid;grid-template-columns:1fr auto;gap:8px 24px;align-items:center;
+  background:var(--panel);border:1px solid var(--line);padding:10px 14px}
+.titlebar h1{font-size:17px;font-weight:600}
+.titlebar .sub{color:var(--muted);font-size:13px}
+.state{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.state b{font-weight:500;color:var(--text)}
+.state .active{color:var(--accent);background:var(--accent-bg);border:1px solid var(--accent);padding:1px 6px}
+
+/* Navigation as screen tabs */
+.tabs{display:flex;gap:2px;margin-top:8px;flex-wrap:wrap}
+.tabs a{background:var(--panel);border:1px solid var(--line);border-bottom:0;padding:6px 14px;font-size:13px;text-decoration:none;color:var(--muted)}
+.tabs a[aria-current]{background:var(--well);color:var(--text);font-weight:500}
+
+.grid{display:grid;gap:8px;grid-template-columns:repeat(12,1fr);background:var(--well);border:1px solid var(--line);padding:8px}
+.panel{background:var(--panel);border:1px solid var(--line);grid-column:span 12}
+.panel>h2{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
+  padding:6px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
+.panel>h2 span{font-family:var(--mono);font-weight:400;text-transform:none;letter-spacing:0}
+.body{padding:10px 12px}
+@media(min-width:900px){
+  .span-7{grid-column:span 7}.span-5{grid-column:span 5}.span-4{grid-column:span 4}.span-8{grid-column:span 8}.span-6{grid-column:span 6}
+}
+
+/* Operator note = intro */
+.intro p{max-width:62ch}
+.intro p+p{margin-top:8px}
+
+/* Process diagram (real architecture from the Factory write-up) */
+.diagram{width:100%;height:auto;display:block}
+.diagram text{font-family:var(--mono);font-size:12px;fill:var(--text)}
+.diagram .small{font-size:10.5px;fill:var(--muted)}
+.diagram .box{fill:var(--well);stroke:var(--line-strong);stroke-width:1}
+.diagram .target{stroke:var(--text);stroke-width:1.5}
+.diagram .wire{stroke:var(--line-strong);stroke-width:1.5;fill:none}
+.caption{font-size:12px;color:var(--muted);margin-top:6px}
+
+/* Point list table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:12px}
+td.mono,th.mono{font-family:var(--mono);font-size:12.5px}
+td.num{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+.tablewrap{overflow-x:auto}
+
+/* Units = projects */
+.units{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.unit{background:var(--well);border:1px solid var(--line);padding:10px}
+.unit h3{font-size:14px;font-weight:600}
+.unit .tag{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.unit p{font-size:13.5px;margin-top:6px}
+.unit .todo{font-family:var(--mono);font-size:12px;color:var(--accent);border:1px dashed var(--accent);padding:0 4px}
+
+/* Event journal = write-ups */
+.journal td:first-child{white-space:nowrap}
+
+/* Point list = skills */
+.points dt{font-size:12px;color:var(--muted);margin-top:8px}
+.points dt:first-child{margin-top:0}
+.points dd{font-size:13.5px}
+
+.contact dl{display:grid;grid-template-columns:90px 1fr;gap:4px 12px;font-size:13.5px}
+.contact dt{color:var(--muted)}
+@media(max-width:600px){
+  .titlebar{grid-template-columns:1fr}
+  .diagram-wrap{overflow-x:auto}
+  .diagram{min-width:440px}
+  .journal{min-width:520px}
+}
+footer{font-family:var(--mono);font-size:11.5px;color:var(--muted);padding:8px 2px}
+</style>
+</head>
+<body>
+<div class="screen">
+
+  <header class="titlebar">
+    <div>
+      <h1>Mohammad Meraj</h1>
+      <p class="sub">OT security · with offensive IT skills</p>
+    </div>
+    <div class="state" aria-label="Status">
+      <span>Security+</span><span>TryHackMe <b>top 2%</b></span><span>HTB <b>since Apr 2026</b></span>
+      <span class="active">Open to roles</span>
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="Main">
+    <a href="#" aria-current="page">Overview</a>
+    <a href="#">Write-ups</a>
+    <a href="#">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main class="grid">
+
+    <section class="panel span-7 intro" aria-labelledby="h-note">
+      <h2 id="h-note">Operator note</h2>
+      <div class="body">
+        <p>I work on industrial control system security. I build monitoring and training tools for OT networks and work through ICS challenges on Modbus, S7comm, OPC UA and BACnet.</p>
+        <p>On the IT side I attack Active Directory, Windows, Linux and web targets on Hack The Box and TryHackMe, and write them up.</p>
+      </div>
+    </section>
+
+    <section class="panel span-5" aria-labelledby="h-proc">
+      <h2 id="h-proc">Process view <span>from: Factory</span></h2>
+      <div class="body">
+        <div class="diagram-wrap"><svg class="diagram" viewBox="0 0 440 150" role="img" aria-label="Architecture from the Factory challenge: my laptop sends Modbus over TCP to a gateway laptop, which forwards Modbus RTU over serial to PLC-1, slave address 82.">
+          <rect class="box" x="4" y="40" width="108" height="50"/>
+          <text x="58" y="62" text-anchor="middle">Laptop-1</text>
+          <text class="small" x="58" y="78" text-anchor="middle">me</text>
+          <path class="wire" d="M112 65 H146"/>
+          <text class="small" x="129" y="57" text-anchor="middle">TCP</text>
+          <rect class="box" x="146" y="40" width="136" height="50"/>
+          <text x="214" y="62" text-anchor="middle">Laptop-2</text>
+          <text class="small" x="214" y="78" text-anchor="middle">gateway, adds CRC</text>
+          <path class="wire" d="M282 65 H318" stroke-dasharray="4 3"/>
+          <text class="small" x="300" y="57" text-anchor="middle">RTU</text>
+          <rect class="box target" x="318" y="40" width="118" height="50"/>
+          <text x="377" y="62" text-anchor="middle">PLC-1</text>
+          <text class="small" x="377" y="78" text-anchor="middle">slave 82 (0x52)</text>
+          <text class="small" x="4" y="122">Modbus TCP in, Modbus RTU (serial) out.</text>
+          <text class="small" x="4" y="138">Goal: recover from halt, empty the tank.</text>
+        </svg></div>
+        <p class="caption">Architecture of the HTB challenge <a href="#">Factory</a>, redrawn from my write-up.</p>
+      </div>
+    </section>
+
+    <section class="panel span-4" aria-labelledby="h-points">
+      <h2 id="h-points">Point list <span>PLC-1 coils</span></h2>
+      <div class="body tablewrap">
+        <table>
+          <thead><tr><th class="num">Addr</th><th class="mono">Hex</th><th>Coil</th></tr></thead>
+          <tbody>
+            <tr><td class="mono num">5</td><td class="mono">0x0005</td><td class="mono">cutoff</td></tr>
+            <tr><td class="mono num">12</td><td class="mono">0x000C</td><td class="mono">in_valve</td></tr>
+            <tr><td class="mono num">21</td><td class="mono">0x0015</td><td class="mono">out_valve</td></tr>
+            <tr><td class="mono num">26</td><td class="mono">0x001A</td><td class="mono">cutoff_in</td></tr>
+            <tr><td class="mono num">33</td><td class="mono">0x0021</td><td class="mono">start</td></tr>
+            <tr><td class="mono num">52</td><td class="mono">0x0034</td><td class="mono">force_start_out</td></tr>
+            <tr><td class="mono num">1336</td><td class="mono">0x0538</td><td class="mono">force_start_in</td></tr>
+            <tr><td class="mono num">9947</td><td class="mono">0x26DB</td><td class="mono">manual_mode_control</td></tr>
+          </tbody>
+        </table>
+        <p class="caption">PLC-1 coil addresses, from my Factory write-up.</p>
+      </div>
+    </section>
+
+    <section class="panel span-8" aria-labelledby="h-units">
+      <h2 id="h-units">Units <span>selected projects</span></h2>
+      <div class="body units">
+        <div class="unit"><h3><a href="#">AlertStack OT</a></h3><p class="tag">OT · Python</p><p>OT/ICS security monitoring and detection platform.</p></div>
+        <div class="unit"><h3><a href="#">LadderLogicLearningLab</a></h3><p class="tag">OT · JavaScript</p><p>Browser-based PLC ladder logic lab with a deterministic simulator, challenges and a water tank simulation.</p></div>
+        <div class="unit"><h3>PayloadForge</h3><p class="tag">IT</p><p><span class="todo">TODO: description, repo</span></p></div>
+        <div class="unit"><h3><a href="#">Drupalgeddon2 lab</a></h3><p class="tag">IT · CVE-2018-7600 · Docker</p><p>Vulnerable Drupal 7.56 environment for reproducing the RCE.</p></div>
+      </div>
+    </section>
+
+    <section class="panel span-8" aria-labelledby="h-journal">
+      <h2 id="h-journal">Event journal <span>recent write-ups</span></h2>
+      <div class="body tablewrap">
+        <table class="journal">
+          <thead><tr><th>Write-up</th><th>Type</th><th>Protocol / area</th><th>Difficulty</th></tr></thead>
+          <tbody>
+            <tr><td><a href="#">Flow Override</a></td><td>HTB challenge</td><td class="mono">s7comm</td><td>Medium</td></tr>
+            <tr><td><a href="#">Dressrosa Reactor</a></td><td>HTB challenge</td><td class="mono">opc-ua</td><td>Medium</td></tr>
+            <tr><td><a href="#">Steel Mountain</a></td><td>HTB challenge</td><td class="mono">bacnet</td><td>Medium</td></tr>
+            <tr><td><a href="#">Breach</a></td><td>HTB machine</td><td class="mono">active-directory</td><td>Medium</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel span-4 points" aria-labelledby="h-skills">
+      <h2 id="h-skills">Capabilities</h2>
+      <div class="body">
+        <dl>
+          <dt>OT protocols</dt><dd>Modbus (pymodbus), S7comm (snap7), OPC UA, BACnet, ladder logic, ICS traffic in Wireshark</dd>
+          <dt>AD &amp; Windows</dt><dd>NetExec, Impacket, Responder, BloodHound, Kerberoasting, silver tickets</dd>
+          <dt>Detection</dt><dd style="color:var(--accent);font-family:var(--mono);font-size:12px">TODO</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section class="panel contact" id="contact" aria-labelledby="h-contact">
+      <h2 id="h-contact">Contact</h2>
+      <div class="body">
+        <p style="margin-bottom:10px">I'm looking for entry-level OT/ICS security roles, and IT penetration testing roles where OT is part of the work.</p>
+        <dl>
+          <dt>Email</dt><dd><a href="mailto:meraj13studies@gmail.com">meraj13studies@gmail.com</a></dd>
+          <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mohammad-meraj-9b5952425">mohammad-meraj-9b5952425</a></dd>
+          <dt>GitHub</dt><dd><a href="https://github.com/Meraj1312">Meraj1312</a></dd>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+  <footer>Prototype A · HMI panel · static mock, links are placeholders</footer>
+</div>
+</body>
+</html>
