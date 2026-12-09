@@ -32,6 +32,8 @@ export interface Project {
   draft?: boolean;
   /** Site page for the project, if it has one. The card title links here. */
   page?: string;
+  /** One still image for the home card (a screenshot's src). No motion. */
+  thumb?: string;
   /** Screenshots for the project page, in order. Files live in public/. */
   screenshots?: Screenshot[];
   /** Short factual points for the project page. */
@@ -49,6 +51,7 @@ export const projects: Project[] = [
     stack: ["Python", "FastAPI", "Suricata", "Zeek", "SQLite", "Grafana"],
     featured: true,
     page: "/projects/alertstack-ot",
+    thumb: "/projects/alertstack-ot/grafana-dashboard.png",
     // From the README and the résumé.
     points: [
       "Readers follow Suricata EVE JSON and Zeek Modbus logs and send supported write events to a FastAPI endpoint, POST /ot/ingest.",
@@ -91,6 +94,7 @@ export const projects: Project[] = [
     stack: ["JavaScript"],
     featured: true,
     page: "/projects/ladderlogic",
+    thumb: "/projects/ladderlogic/water-tank.png",
     // From the résumé.
     points: [
       "Offline-first app with four parts: Learn, Playground, Component Library and Challenges.",

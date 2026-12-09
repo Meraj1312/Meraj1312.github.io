@@ -843,8 +843,8 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
 .breadcrumb-line { font-size: 0.875rem; color: var(--muted); }
 .intro-line { margin-top: 0.5rem; max-width: 62ch; font-size: 1.0625rem; }
 .intro-line.muted { color: var(--muted); font-size: 1rem; }
-.arch { display: grid; gap: 1.25rem; }
-@media (min-width: 64rem) { .arch { grid-template-columns: 1fr 1.6fr 1fr; align-items: start; } }
+.arch { display: grid; gap: 0; }
+@media (min-width: 64rem) { .arch { grid-template-columns: 1fr 2rem 1.6fr 2rem 1fr; align-items: start; } }
 .arch-stage { background: var(--surface); border: 1px solid var(--rule); padding: 1rem; }
 .arch-step { font-size: 0.8125rem; color: var(--muted); font-weight: 500; }
 .arch-stage h3 { font-size: 1rem; margin-top: 0.125rem; }
@@ -857,7 +857,46 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
 .arch-name { font-weight: 600; display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
 .arch-detail { font-size: 0.875rem; color: var(--muted); }
 .arch-tag { font-size: 0.8125rem; margin-top: 0.25rem; color: var(--text); }
-.arch-arrow { text-align: center; color: var(--faint); line-height: 1.6; }
+/* Connectors: a thin line with an arrowhead. Down = vertical, Across = between
+   stages (horizontal on wide screens, vertical when stages stack). */
+.arch-arrow, .arch-link { position: relative; height: 1.5rem; }
+.arch-arrow::before, .arch-link::before {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 5px; width: 1px; background: var(--faint);
+}
+.arch-arrow::after, .arch-link::after {
+  content: ""; position: absolute; left: calc(50% - 4px); bottom: 0;
+  border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 5px solid var(--faint);
+}
+@media (min-width: 64rem) {
+  .arch-link { height: 1.5rem; align-self: center; }
+  .arch-link::before { left: 0; right: 5px; top: 50%; bottom: auto; width: auto; height: 1px; }
+  .arch-link::after {
+    left: auto; right: 0; bottom: auto; top: calc(50% - 4px);
+    border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 5px solid var(--faint); border-right: 0;
+  }
+}
+/* One-shot data-flow dots. Hidden unless JS adds .run when the diagram scrolls
+   into view; each connector's --step sets its turn. The only auto-moving thing
+   on the site; off under prefers-reduced-motion (see the reset near the top). */
+.arch-dot {
+  position: absolute; left: calc(50% - 3px); top: 0; width: 7px; height: 7px; margin-left: -0.5px;
+  border-radius: 50%; background: var(--ot); opacity: 0; pointer-events: none;
+}
+.arch.run .arch-dot { animation: arch-dot-v 0.7s ease-in-out calc(var(--step) * 0.5s) 1 both; }
+@keyframes arch-dot-v {
+  0% { opacity: 0; transform: translateY(0); }
+  20%, 80% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(14px); }
+}
+@media (min-width: 64rem) {
+  .arch-link .arch-dot { left: 0; top: calc(50% - 3.5px); margin-left: 0; }
+  .arch.run .arch-link .arch-dot { animation-name: arch-dot-h; }
+  @keyframes arch-dot-h {
+    0% { opacity: 0; transform: translateX(0); }
+    20%, 80% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(22px); }
+  }
+}
 .arch-foot { margin-top: 0.75rem; font-size: 0.8125rem; color: var(--muted); }
 .shot { width: 100%; height: auto; border: 1px solid var(--border); display: block; }
 
@@ -897,3 +936,9 @@ a.tag:hover { color: var(--text); border-color: var(--faint); }
 /* "What I work with": labelled sub-groups (AD & Windows) */
 .skill-subs { display: grid; gap: 0.5rem; }
 .skill-sub-label { font-size: 0.8125rem; color: var(--muted); margin-bottom: 0.0625rem; }
+
+/* Home project card thumbnail: one still image, cropped to a fixed shape. */
+.card-thumb {
+  display: block; width: 100%; height: 8.5rem; object-fit: cover; object-position: left top;
+  border: 1px solid var(--border); margin-bottom: 0.625rem;
+}

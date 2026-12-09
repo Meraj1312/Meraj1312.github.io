@@ -9,6 +9,7 @@ import { SkillGroupBody } from "@/components/site/skill-list";
 import { Todo } from "@/components/site/todo";
 import { modbusFunctionCodes } from "@/content/artifacts";
 import { profile } from "@/content/profile";
+import type { Project } from "@/content/projects";
 import { featuredProjects } from "@/lib/projects";
 import { listJoin, otProtocols, skillGroups } from "@/lib/skills";
 import { DEV } from "@/lib/env";
@@ -117,6 +118,7 @@ export default function HomePage() {
         <ul className="units">
           {featured.map((p) => (
             <li key={p.name} className={p.area === "OT" ? "domain-ot" : "domain-it"}>
+              {p.thumb && <CardThumb project={p} />}
               <p className="row-title">
                 {p.draft && (
                   <>
@@ -199,5 +201,15 @@ export default function HomePage() {
         <ContactBlock showResume />
       </Panel>
     </div>
+  );
+}
+
+/** Still thumbnail on a home project card. Decorative: the card text says what it is. */
+function CardThumb({ project }: { project: Project }) {
+  const shot = project.screenshots?.find((s) => s.src === project.thumb);
+  if (!shot) return null;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element -- static screenshot; images are unoptimized site-wide
+    <img className="card-thumb" src={shot.src} width={shot.width} height={shot.height} alt="" loading="lazy" />
   );
 }
