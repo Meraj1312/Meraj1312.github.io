@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 
 import { Panel } from "@/components/site/panel";
+import { ScreenshotCarousel } from "@/components/site/screenshot-carousel";
 import type { Project } from "@/content/projects";
 
 /** Shared layout for a project page: summary, optional extra panels, key points, screenshots. */
@@ -41,17 +42,7 @@ export function ProjectPage({ project, children }: { project: Project; children?
 
       {project.screenshots && project.screenshots.length > 0 && (
         <Panel id="screenshots" title="Screenshots">
-          <div className="shots">
-            {project.screenshots.map((s) => (
-              <figure key={s.src}>
-                <a href={s.src}>
-                  {/* eslint-disable-next-line @next/next/no-img-element -- static screenshot; images are unoptimized site-wide */}
-                  <img className="shot" src={s.src} width={s.width} height={s.height} alt={s.alt} loading="lazy" />
-                </a>
-                <figcaption className="caption">{s.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
+          <ScreenshotCarousel shots={project.screenshots} label={`${project.name} screenshots`} />
         </Panel>
       )}
     </div>
