@@ -10,6 +10,7 @@ import {
   getWriteups,
   type WriteupMeta, domainOf } from "@/lib/content";
 import { WriteupArtifact } from "@/components/writeup/writeup-artifact";
+import { hideImportDate, maskFlags } from "@/lib/body-filters";
 import { renderWriteup } from "@/components/writeup/prose";
 import { Toc } from "@/components/writeup/toc";
 
@@ -45,7 +46,7 @@ export default async function WriteupPage({ params }: Props) {
   const w = getWriteup(section, slug);
   if (!w) notFound();
 
-  const { element, headings } = await renderWriteup(w.body, w.title, `/writeup-assets/${w.sectionDir}/${w.slug}`);
+  const { element, headings } = await renderWriteup(maskFlags(hideImportDate(w.body, w.importDate)).body, w.title, `/writeup-assets/${w.sectionDir}/${w.slug}`);
   const { prev, next } = getAdjacent(w);
   const sectionInfo = SECTIONS[w.section];
   const showToc = headings.length >= 4;
