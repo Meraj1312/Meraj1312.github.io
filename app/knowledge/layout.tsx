@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 /*
  * Knowledge is kept but not linked from anywhere and not indexed
- * (DIRECTION.md, routes table). Its pages fetch from GitHub only when
+ * (see the README). Its pages fetch from GitHub only when
  * someone visits them: force-dynamic keeps those fetches out of the build.
  */
 export const dynamic = "force-dynamic";

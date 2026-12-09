@@ -1,4 +1,4 @@
-# GitHub Pages now only redirects to the Vercel site (DIRECTION.md, section 9).
+# GitHub Pages now only redirects to the Vercel site.
 # It publishes github-pages/: index.html and 404.html both forward to
 # https://meraj1312.vercel.app plus the same path, so old deep links still land.
 name: GitHub Pages redirect

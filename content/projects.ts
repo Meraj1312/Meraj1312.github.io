@@ -152,7 +152,7 @@ export const projects: Project[] = [
     stack: ["Python"],
     featured: true,
     demo: { url: "https://youtu.be/DB3WFiqcHP8", length: "3:58" },
-    // Cropped from reference/PayloadForge-help-clean.png (prompt line left out);
+    // Cropped from the original PayloadForge-help-clean.png (prompt line left out);
     // full image: /projects/payloadforge/payloadforge-help.png
     thumb: {
       src: "/projects/payloadforge/payloadforge-help-thumb.png",
@@ -170,7 +170,7 @@ export const projects: Project[] = [
     stack: ["Python", "Docker"],
     featured: true,
     note: "Repo confirmed by the owner, 2026-12-09.",
-    // Cropped from reference/drupal-dashboard.png to the Drupal page only;
+    // Cropped from the original drupal-dashboard.png to the Drupal page only;
     // full image: /projects/drupalgeddon2/drupal-lab.png
     thumb: {
       src: "/projects/drupalgeddon2/drupal-lab-thumb.png",

@@ -11,7 +11,7 @@
  * - A group with no entries is hidden everywhere, label included.
  * - Display order is the order below, and GROUPS sets the group order.
  * - Each group shows its 12 to 15 strongest items, strongest first. The full
- *   evidence-checked lists are in EVIDENCE-LINUX.md and EVIDENCE-AD-WINDOWS.md.
+ *   evidence-checked lists (EVIDENCE-LINUX.md, EVIDENCE-AD-WINDOWS.md) are kept outside the repo, in ~/portfolio-notes/.
  */
 
 export const GROUPS = ["OT protocols", "AD & Windows", "Linux", "Detection"] as const;
@@ -69,7 +69,7 @@ export const skills: Skill[] = [
     evidence: ["https://github.com/Meraj1312/LadderLogicLearningLab"],
   },
 
-  // AD & Windows: strongest first, in sub-groups. Evidence: EVIDENCE-AD-WINDOWS.md.
+  // AD & Windows: strongest first, in sub-groups. Evidence: ~/portfolio-notes/EVIDENCE-AD-WINDOWS.md.
   { group: "AD & Windows", sub: "Enumeration", name: "NetExec", kind: "tool", status: "done", evidence: ["machines/breach", "machines/escape", "machines/intelligence", "machines/support", "machines/vulncicada"] },
   { group: "AD & Windows", sub: "Enumeration", name: "BloodHound", kind: "tool", status: "done", evidence: ["machines/blackfield", "machines/breach", "machines/intelligence", "machines/object"] },
   { group: "AD & Windows", sub: "Enumeration", name: "Kerbrute", kind: "tool", status: "done", evidence: ["machines/apt", "machines/blackfield", "machines/vulncicada"] },
@@ -86,7 +86,7 @@ export const skills: Skill[] = [
   { group: "AD & Windows", sub: "Access and privilege escalation", name: "Evil-WinRM", kind: "tool", status: "done", evidence: ["machines/apt", "machines/blackfield", "machines/escape", "machines/object"] },
   { group: "AD & Windows", sub: "Access and privilege escalation", name: "MSSQL xp_cmdshell", kind: "technique", status: "done", evidence: ["machines/breach", "machines/darkzero"] },
 
-  // Linux: strongest first. Evidence: EVIDENCE-LINUX.md.
+  // Linux: strongest first. Evidence: ~/portfolio-notes/EVIDENCE-LINUX.md.
   { group: "Linux", name: "SUID binaries", kind: "technique", status: "done", evidence: ["machines/bank", "machines/forlic", "machines/jarvis", "machines/magic", "machines/mango", "machines/monitored"] },
   { group: "Linux", name: "sudo -l abuse", kind: "technique", status: "done", evidence: ["machines/armageddon", "machines/blocky", "machines/jarvis", "machines/monitored", "machines/openadmin", "machines/ophiuchi"] },
   { group: "Linux", name: "ffuf", kind: "tool", status: "done", evidence: ["machines/bank", "machines/delivery", "machines/doctor", "machines/jarvis", "machines/sea", "machines/ten"] },

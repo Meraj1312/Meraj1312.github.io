@@ -25,7 +25,7 @@ PREVIEW_PRODUCTION=1 NEXT_DIST_DIR=.next-preview npx next dev -p 3001
 | What | File |
 |---|---|
 | Name, title, contact, résumé link | `content/profile.ts` |
-| Skills ("What I work with") | `content/skills.ts`, with evidence in `EVIDENCE-LINUX.md` and `EVIDENCE-AD-WINDOWS.md` |
+| Skills ("What I work with") | `content/skills.ts`, (evidence lists kept outside the repo) |
 | Projects, project pages, "Currently learning" | `content/projects.ts` |
 | Diagrams and figures (AlertStack OT, Factory, Sneak peek, Modbus codes) | `content/artifacts.ts` |
 | Write-ups | `content/writeups/<section>/<slug>/index.md` |

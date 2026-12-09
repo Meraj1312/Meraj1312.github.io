@@ -68,7 +68,7 @@ export const sneakPeekFrame = {
 
 /*
  * AlertStack OT architecture, transcribed from the owner's diagram
- * (reference/alertstack-ot-architecture.png). Labels are copied as written.
+ * (original: public/projects/alertstack-ot/alertstack-ot-architecture.png). Labels are copied as written.
  * `domain` marks the attacker side (IT) and the ICS target (OT); the rest
  * is neutral pipeline.
  */

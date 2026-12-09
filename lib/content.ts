@@ -109,7 +109,7 @@ function readOne(sectionDir: string, slug: string): Writeup | null {
     os: str(data.os),
     difficulty: rawDifficulty ? (DIFFICULTIES[rawDifficulty] ?? str(data.difficulty)) : undefined,
     // Only an explicit `date` is shown. The older date_started/date_completed
-    // fields are ignored: several look like bulk-import dates (see AUDIT.md C5).
+    // fields are ignored: several look like bulk-import dates (see the audit notes, C5, in ~/portfolio-notes/).
     date: str(data.date),
     importDate: str(data.import_date),
     summary: str(data.summary),
