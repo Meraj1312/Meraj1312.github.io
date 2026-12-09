@@ -21,6 +21,8 @@ export const factoryArchitecture = {
     { name: "PLC-1", note: "slave 82 (0x52)" }, // line 45, line 48
   ],
   links: ["TCP", "Modbus RTU"], // line 45
+  ariaLabel:
+    "Laptop-1 sends Modbus over TCP to Laptop-2, a gateway that adds CRC and forwards Modbus RTU over serial to PLC-1, slave 82.",
   notes: [
     "Modbus commands over TCP to the gateway, Modbus RTU over serial to the PLC.", // lines 45, 49–50
     "Sensors corrupted, PLC in halt state. Goal: regain control, empty the tank.", // lines 33, 73
@@ -42,6 +44,9 @@ export const factoryCoils = {
 };
 
 export const sneakPeekFrame = {
+  title: "Function code 0x64",
+  aside: "custom Modbus PDU",
+  ariaLabel: "Request PDU: function code 0x64, one byte session, one byte code, then data.",
   source: { section: "challenges", slug: "sneak-peek", title: "Sneak peek", lines: "38, 40, 42–45" } as ArtifactSource,
   // Field order after the function code is from line 45 ([session(1)] [code(1)] [data...]).
   // The function code byte leading the PDU is standard Modbus framing, not stated in the write-up.

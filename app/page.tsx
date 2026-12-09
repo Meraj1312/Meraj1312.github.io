@@ -6,8 +6,8 @@ import { ContactBlock } from "@/components/site/contact-block";
 import { Todo } from "@/components/site/todo";
 import { factoryArchitecture, factoryCoils, sneakPeekFrame, type ArtifactSource } from "@/content/artifacts";
 import { profile } from "@/content/profile";
-import { projects } from "@/content/projects";
-import { skills } from "@/content/skills";
+import { featuredProjects } from "@/lib/projects";
+import { listJoin, otProtocols, otTools, protocolsLine, skillGroups, skillLabel } from "@/lib/skills";
 import { DEV } from "@/lib/env";
 import {
   SECTIONS,
@@ -39,10 +39,11 @@ function journalEntries(): { w: WriteupMeta; devOnly: boolean }[] {
 }
 
 export default function HomePage() {
-  // A project without a description is hidden in production rather than shown as an empty card.
-  const featured = projects.filter((p) => p.featured && (p.description || DEV));
-  // Groups with no evidence-backed items (Detection, for now) are not shown at all.
-  const skillGroups = skills.filter((g) => g.items.length > 0);
+  // Drafts are hidden in production (content/projects.ts).
+  const featured = featuredProjects();
+  // Empty groups are omitted (lib/skills.ts).
+  const groups = skillGroups();
+  const doneProtocols = listJoin(otProtocols({ includeLearning: false }).map((s) => s.name));
   const journal = journalEntries();
   const arch = gate(factoryArchitecture.source);
   const coils = gate(factoryCoils.source);
@@ -60,7 +61,7 @@ export default function HomePage() {
           <div className="intro">
             <p>
               I work on industrial control system security. I build monitoring and training tools
-              for OT networks and work through ICS challenges on Modbus, S7comm, OPC UA and BACnet.
+              for OT networks and work through ICS challenges on {doneProtocols}.
             </p>
             <p>
               On the IT side I attack Active Directory, Windows, Linux and web targets on Hack The
@@ -72,10 +73,10 @@ export default function HomePage() {
           </div>
           {!arch.show && (
             <dl className="glance" aria-label="At a glance">
-              <dt>Focus</dt>
-              <dd>{profile.title}</dd>
               <dt>Protocols</dt>
-              <dd>Modbus · S7comm · OPC UA · BACnet</dd>
+              <dd>{protocolsLine()}</dd>
+              <dt>Tools</dt>
+              <dd>{otTools().map(skillLabel).join(" · ")}</dd>
               <dt>Practice</dt>
               <dd>Hack The Box · TryHackMe</dd>
             </dl>
@@ -95,7 +96,7 @@ export default function HomePage() {
             aside={`from: ${factoryArchitecture.source.title}`}
             devOnlyReason={arch.reason}
           >
-            <div className="flow" role="img" aria-label="Laptop-1 sends Modbus over TCP to Laptop-2, a gateway that adds CRC and forwards Modbus RTU over serial to PLC-1, slave 82.">
+            <div className="flow" role="img" aria-label={factoryArchitecture.ariaLabel}>
               {factoryArchitecture.nodes.map((n, i) => (
                 <FlowStep key={n.name} node={n} link={factoryArchitecture.links[i]} last={i === factoryArchitecture.nodes.length - 1} />
               ))}
@@ -120,6 +121,11 @@ export default function HomePage() {
           {featured.map((p) => (
             <li key={p.name}>
               <p className="row-title">
+                {p.draft && (
+                  <>
+                    <span className="draft-flag">draft</span>{" "}
+                  </>
+                )}
                 {p.repo ? (
                   <a href={`https://github.com/${p.repo}`} rel="noopener noreferrer">
                     {p.name}
@@ -164,10 +170,10 @@ export default function HomePage() {
 
         <Panel id="capabilities" title="What I work with">
           <dl className="cap">
-            {skillGroups.map((g) => (
-              <div key={g.heading}>
-                <dt>{g.heading}</dt>
-                <dd>{g.items.map((i) => i.name).join(", ")}</dd>
+            {groups.map((g) => (
+              <div key={g.group}>
+                <dt>{g.group}</dt>
+                <dd>{g.items.map(skillLabel).join(", ")}</dd>
               </div>
             ))}
           </dl>
@@ -203,8 +209,8 @@ export default function HomePage() {
           )}
 
           {frame.show && (
-            <Panel id="frame" title="Function code 0x64" aside="custom Modbus PDU" devOnlyReason={frame.reason}>
-              <div className="frame" role="img" aria-label="Request PDU: function code 0x64, one byte session, one byte code, then data.">
+            <Panel id="frame" title={sneakPeekFrame.title} aside={sneakPeekFrame.aside} devOnlyReason={frame.reason}>
+              <div className="frame" role="img" aria-label={sneakPeekFrame.ariaLabel}>
                 {sneakPeekFrame.fields.map((f) => (
                   <div key={f.name} className={f.bytes === 0 ? "open" : undefined}>
                     <b>{f.value || f.name}</b>

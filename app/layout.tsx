@@ -7,6 +7,7 @@ import { SiteFooter } from "@/components/site/site-footer";
 import { themeScript } from "@/components/site/theme-toggle";
 import { profile } from "@/content/profile";
 import { SITE_URL } from "@/lib/site";
+import { siteDescription } from "@/lib/skills";
 
 import "./globals.css";
 
@@ -38,8 +39,7 @@ export const metadata: Metadata = {
     default: `${profile.name}, ${profile.title}`,
     template: `%s · ${profile.name}`,
   },
-  description:
-    "OT/ICS security write-ups and projects, plus Hack The Box and TryHackMe write-ups on Active Directory, Windows, Linux and web targets.",
+  description: siteDescription(),
   authors: [{ name: profile.name }],
   // No site-wide canonical: each page sets its own, so pages never point at home.
   openGraph: { type: "website", siteName: profile.name, locale: "en_GB" },

@@ -1,7 +1,15 @@
 /*
- * Curated project list. Descriptions are copied from each repo's own GitHub
- * description (cached 2026-11/12) until Mohammad supplies his own wording.
- * `null` means unknown: shown as a TODO in development.
+ * Single source of truth for projects. The home page and /projects read
+ * from here; no project names are typed anywhere else.
+ *
+ * HOW TO EDIT
+ * - draft: true  -> hidden in production; visible in `next dev` with a
+ *   "draft" marker. Set `draft: false` (or remove it) to publish the entry
+ *   on /projects, and also on the home page if `featured: true`.
+ *   Fill in `description` (and `repo`) before flipping: empty fields render
+ *   as nothing in production.
+ * - featured: true -> shown on the home page, in array order.
+ * - `null` means not supplied yet; it shows as a TODO in dev only.
  */
 
 export type ProjectArea = "OT" | "IT";
@@ -12,7 +20,8 @@ export interface Project {
   description: string | null;
   area: ProjectArea;
   stack: string[];
-  featured: boolean; // shown on the home page, in array order
+  featured: boolean;
+  draft?: boolean;
   note?: string; // internal note, not rendered
 }
 
@@ -36,10 +45,11 @@ export const projects: Project[] = [
   },
   {
     name: "PayloadForge",
-    repo: null, // TODO: repo name
-    description: null, // TODO: one line
+    repo: "Meraj1312/payloadforge",
+    description:
+      "Python CLI that generates SQLi, XSS and command-injection payload templates and simulates how WAF-style filters would flag them.",
     area: "IT",
-    stack: [],
+    stack: ["Python"],
     featured: true,
   },
   {
@@ -53,12 +63,22 @@ export const projects: Project[] = [
     note: "Repo name taken from the July 2026 export in out/. Existence not re-checked.",
   },
   {
+    name: "GRFICSv3",
+    repo: null, // TODO: repo URL
+    description: null, // TODO: one line
+    area: "OT",
+    stack: [],
+    featured: false,
+    draft: true,
+  },
+  {
     name: "AlertStack",
     repo: "Meraj1312/alertstack-siem",
     description: null, // TODO: GitHub description calls it "Finguard … for fintech". Confirm wording.
     area: "IT",
     stack: ["Python"],
     featured: false,
+    draft: true,
   },
   {
     name: "Web pentesting lab",
@@ -67,6 +87,7 @@ export const projects: Project[] = [
     area: "IT",
     stack: [],
     featured: false,
+    draft: true,
   },
   {
     name: "CPTS cheatsheet",
@@ -75,6 +96,7 @@ export const projects: Project[] = [
     area: "IT",
     stack: [],
     featured: false,
+    draft: true,
     note: "Framed as study notes, not a credential.",
   },
 ];

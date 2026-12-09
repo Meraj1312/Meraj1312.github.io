@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 
 import { Panel } from "@/components/site/panel";
 import { Todo } from "@/components/site/todo";
-import { projects, type Project, type ProjectArea } from "@/content/projects";
-import { DEV } from "@/lib/env";
+import { type ProjectArea } from "@/content/projects";
+import { visibleProjects } from "@/lib/projects";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -16,8 +16,6 @@ const AREAS: { key: ProjectArea; title: string }[] = [
   { key: "IT", title: "IT security" },
 ];
 
-// A project with no description yet is hidden in production, not shown as an empty row.
-const visible = (p: Project) => Boolean(p.description) || DEV;
 
 export default function ProjectsPage() {
   return (
@@ -25,7 +23,7 @@ export default function ProjectsPage() {
       <Panel id="projects" title="Projects" weight="primary" level={1}>
         <div className="project-areas">
           {AREAS.map(({ key, title }) => {
-            const items = projects.filter((p) => p.area === key && visible(p));
+            const items = visibleProjects().filter((p) => p.area === key);
             if (items.length === 0) return null;
             return (
               <section key={key} aria-labelledby={`area-${key}`}>
@@ -36,6 +34,11 @@ export default function ProjectsPage() {
                   {items.map((p) => (
                     <li key={p.name} className="project-row">
                       <p className="row-title">
+                        {p.draft && (
+                          <>
+                            <span className="draft-flag">draft</span>{" "}
+                          </>
+                        )}
                         {p.repo ? (
                           <a href={`https://github.com/${p.repo}`} rel="noopener noreferrer">
                             {p.name}

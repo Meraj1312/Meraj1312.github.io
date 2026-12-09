@@ -3,7 +3,7 @@ import { WriteupIndex, readFilters } from "@/components/writeup/writeup-index";
 
 export const metadata: Metadata = {
   title: "Write-ups",
-  description: "Hack The Box and TryHackMe write-ups: OT/ICS challenges, Windows and Active Directory machines, Sherlocks.",
+  description: "Hack The Box and TryHackMe write-ups, filterable by section, difficulty, OS and tag.",
   alternates: { canonical: "/writeups" },
 };
 

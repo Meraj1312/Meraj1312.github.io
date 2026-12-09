@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { profile } from "@/content/profile";
+import { protocolsLine } from "@/lib/skills";
 
 export const alt = `${profile.name}, ${profile.title}`;
 export const size = { width: 1200, height: 630 };
@@ -25,6 +26,7 @@ export default function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ display: "flex", fontSize: 76, fontWeight: 700 }}>{profile.name}</div>
           <div style={{ display: "flex", fontSize: 38, color: "#dfa54f" }}>{profile.title}</div>
+          <div style={{ display: "flex", fontSize: 28, color: "#a6a59f" }}>{protocolsLine()}</div>
         </div>
         <div style={{ display: "flex", fontSize: 26, color: "#a6a59f", borderTop: "2px solid #363a40", paddingTop: 24 }}>
           {profile.credentials.join("  ·  ")}
