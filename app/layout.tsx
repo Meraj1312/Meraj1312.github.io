@@ -47,16 +47,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
-    { media: "(prefers-color-scheme: dark)", color: "#363b41" },
-  ],
+  // Matches the default (dark) theme's panel colour, whatever the OS preference.
+  themeColor: "#363b41",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html
       lang="en"
+      // Dark (graphite) is the default for everyone; the inline theme script
+      // switches to light only if the visitor chose it before.
+      data-theme="dark"
       className={`${plexSans.variable} ${plexMono.variable} ${sourceSerif.variable}`}
       suppressHydrationWarning
     >

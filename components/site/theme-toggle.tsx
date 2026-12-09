@@ -43,6 +43,8 @@ export function ThemeToggle() {
 
 /**
  * Inline script, run before first paint, so the page never flashes the wrong
- * theme. Uses the saved choice, else the system preference.
+ * theme. Dark is the default for every visitor (the <html> element ships with
+ * data-theme="dark"); a saved "light" choice is the only thing that changes it.
+ * The OS colour-scheme preference is deliberately ignored.
  */
-export const themeScript = `(function(){try{var t=localStorage.getItem("theme");if(t!=="dark"){t="light"}document.documentElement.dataset.theme=t}catch(e){}})();`;
+export const themeScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t==="light"?"light":"dark"}catch(e){}})();`;
